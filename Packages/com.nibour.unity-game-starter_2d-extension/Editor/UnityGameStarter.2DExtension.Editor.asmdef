@@ -3,7 +3,8 @@
     "rootNamespace": "UnityGameStarter.TwoDExtension.EditorUtilities",
     "references": [
         "UnityGameStarter.2DExtension.Runtime",
-        "UnityGameStarter.Editor"
+        "UnityGameStarter.Editor",
+        "Unity.2D.Sprite.Editor"
     ],
     "includePlatforms": [
         "Editor"

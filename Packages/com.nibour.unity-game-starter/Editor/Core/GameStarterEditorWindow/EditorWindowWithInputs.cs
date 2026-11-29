@@ -26,7 +26,7 @@ namespace UnityGameStarter.EditorUtilities
         #endregion
 
         #region Unity lifecycle
-        private void OnEnable()
+        protected virtual void OnEnable()
         {
             minSize = MinimumWindowSize;
         }
@@ -53,27 +53,23 @@ namespace UnityGameStarter.EditorUtilities
         #endregion
 
         #region Drawing
-        private void DrawFields()
+        protected virtual void DrawFields()
         {
             InitializeIfNeededContent();
 
             foreach (var fd in _content)
             {
-                fd.Value.value =
-                    EditorGUILayout.TextField(fd.Key, fd.Value.value);
+                fd.Value.value = EditorGUILayout.TextField(fd.Key, fd.Value.value);
 
-                if (MakeSecondaryFileValuesEditable &&
-                    fd.Value.secondaryValues != null)
+                if (MakeSecondaryFileValuesEditable && fd.Value.secondaryValues != null)
                 {
                     foreach (var secondary in fd.Value.secondaryValues)
-                    {
-                        EditorGUILayout.TextField($"{fd.Key}.Sec", secondary);
-                    }
+                         EditorGUILayout.TextField($"{fd.Key}.Sec", secondary);
                 }
             }
         }
 
-        private void DrawButtons() 
+        protected virtual void DrawButtons() 
         {
             InitializeIfNeededButtons();
 
