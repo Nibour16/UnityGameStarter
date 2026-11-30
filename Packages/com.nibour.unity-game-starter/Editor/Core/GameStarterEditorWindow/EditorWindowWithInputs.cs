@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace UnityGameStarter.EditorUtilities
 {
-    public abstract class EditorWindowWithInputs : EditorWindow
+    public abstract class EditorWindowWithInputs : ScrollableEditorWindow
     {
         #region Config
         protected abstract string Title { get; }
@@ -43,7 +43,7 @@ namespace UnityGameStarter.EditorUtilities
         #endregion
 
         #region GUI
-        protected virtual void OnGUI()
+        protected override void OnDrawContent()
         {
             DrawFields();
             DrawButtons();

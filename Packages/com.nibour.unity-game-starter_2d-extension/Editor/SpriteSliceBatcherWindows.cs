@@ -59,7 +59,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             ShowWindow<SpriteSliceBatcherWindows>();
         }
 
-        protected override void OnGUI()
+        protected override void OnDrawContent()
         {
             DrawTextureList();
             GUILayout.Space(VerticalSpace);
