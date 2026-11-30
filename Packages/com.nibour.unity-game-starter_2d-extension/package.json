@@ -5,7 +5,7 @@
   "unity": "6000.5",
   "description": "Extension of Unity Game Starter for 2D game development",
   "dependencies": {
-    "com.nibour.unity-game-starter": "0.4.4"
+    "com.nibour.unity-game-starter": "0.5.1"
   },
   "author": {
     "name": "Nibour",

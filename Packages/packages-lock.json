@@ -23,7 +23,7 @@
       "depth": 0,
       "source": "embedded",
       "dependencies": {
-        "com.nibour.unity-game-starter": "0.4.4"
+        "com.nibour.unity-game-starter": "0.5.1"
       }
     },
     "com.unity.2d.animation": {
