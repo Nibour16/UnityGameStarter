@@ -3,8 +3,6 @@ using System.Linq;
 
 namespace UnityGameStarter.EditorUtilities.Creator
 {
-    using UnityGameStarter.StringLibrary;
-
     public abstract class ScriptCreatorWindow<T> : CreatorWindow where T : ScriptCreator, new()
     {
         protected static readonly T Creator = new();
@@ -31,13 +29,13 @@ namespace UnityGameStarter.EditorUtilities.Creator
             List<object> args = new();
 
             foreach (var definition in content.Values)
-                args.Add(StringLibrary.Parse(definition.value));
+                args.Add((string)definition.value);
 
             var creatorData = new MultipleScriptCreatorData
             {
                 primaryFile = new ScriptCreatorData
                 {
-                    fileName = content[FilesLabel].value,
+                    fileName = (string)content[FilesLabel].value,
                     templateArgs = args.ToArray()
                 },
 
@@ -51,7 +49,7 @@ namespace UnityGameStarter.EditorUtilities.Creator
         {
             List<ScriptCreatorData> result = new();
 
-            object[] sharedArgs = content.Values.Select(x => StringLibrary.Parse(x.value)).ToArray();
+            object[] sharedArgs = content.Values.Select(x => (string)x.value).ToArray();
 
             foreach (var definition in content.Values)
             {
@@ -61,7 +59,7 @@ namespace UnityGameStarter.EditorUtilities.Creator
                 {
                     result.Add(new ScriptCreatorData
                     {
-                        fileName = value,
+                        fileName = (string)value,
                         templateArgs = sharedArgs
                     });
                 }

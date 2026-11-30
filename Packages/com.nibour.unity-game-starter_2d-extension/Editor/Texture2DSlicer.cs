@@ -6,19 +6,13 @@ using UnityEditor.U2D.Sprites;
 
 namespace UnityGameStarter.TwoDExtension.EditorUtilities
 {
-    class SpriteSliceBatcher
+    class Texture2DSlicer
     {
         private readonly SpriteSliceBatchSettings _settings;
 
-        internal SpriteSliceBatcher(SpriteSliceBatchSettings settings)
+        internal Texture2DSlicer(SpriteSliceBatchSettings settings)
         {
             _settings = settings;
-        }
-
-        internal void Process(IEnumerable<Texture2D> textures)
-        {
-            foreach (var texture in textures)
-                Process(texture);
         }
 
         internal void Process(Texture2D texture)
@@ -90,6 +84,11 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 
         private List<SpriteRect> GenerateSpriteRects(Texture2D texture, SpriteRect[] existingRects)
         {
+            bool ignoreEmptyCells = _settings.ignoreEmptyCells;
+
+            if (ignoreEmptyCells && !texture.isReadable)
+                throw new InvalidOperationException($"Texture is not readable: {texture.name}");
+
             var result = new List<SpriteRect>();
 
             int cellWidth = _settings.cellSize.x;
@@ -104,6 +103,8 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             int columns = (availableWidth + _settings.padding.x) / stepX;
             int rows = (availableHeight + _settings.padding.y) / stepY;
 
+            var pixels = ignoreEmptyCells ? texture.GetPixels32() : null;
+
             for (int row = 0; row < rows; row++)
             {
                 for (int column = 0; column < columns; column++)
@@ -113,6 +114,8 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
                     // Convert top-left grid coordinates to bottom-left SpriteRect coordinates.
                     int y = texture.height - _settings.offset.y - cellHeight - row * stepY;
                     var rect = new Rect(x, y, cellWidth, cellHeight);
+
+                    if (ignoreEmptyCells && IsEmptyCell(pixels, texture.width, rect)) continue;
 
                     var spriteRect = new SpriteRect
                     {
@@ -137,6 +140,27 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             }
 
             return GUID.Generate();
+        }
+
+        private bool IsEmptyCell(Color32[] pixels, int textureWidth, Rect rect)
+        {
+            int xMin = (int)rect.x;
+            int yMin = (int)rect.y;
+            int xMax = xMin + (int)rect.width;
+            int yMax = yMin + (int)rect.height;
+
+            for (int y = yMin; y < yMax; y++)
+            {
+                for (int x = xMin; x < xMax; x++)
+                {
+                    int index = y * textureWidth + x;
+
+                    if (pixels[index].a > 0)
+                        return false;
+                }
+            }
+
+            return true;
         }
     }
 }

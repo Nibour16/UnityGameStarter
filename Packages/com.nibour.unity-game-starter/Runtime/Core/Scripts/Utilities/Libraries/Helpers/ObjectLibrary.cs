@@ -3,6 +3,8 @@ using UnityEngine;
 
 namespace UnityGameStarter.UnityObjectStatics 
 {
+    using UnityGameStarter.StringLibrary;
+
     public static class ObjectLibrary
     {
         public static bool IsValid(this object obj) 
@@ -45,6 +47,16 @@ namespace UnityGameStarter.UnityObjectStatics
             }
 
             return false;
+        }
+
+        public static T Parse<T>(object value)
+        {
+            if (value is T result) return result;
+
+            if (value is string stringValue)
+                return (T)StringLibrary.Parse(stringValue);
+
+            return (T)System.Convert.ChangeType(value, typeof(T));
         }
     }
 }

@@ -5,9 +5,8 @@ namespace UnityGameStarter.EditorUtilities
 {
     public class ContentDefinition
     {
-        public string value;
-
-        public string[] secondaryValues;
+        public object value;
+        public object[] secondaryValues;
     }
 
     public class ButtonDefinition

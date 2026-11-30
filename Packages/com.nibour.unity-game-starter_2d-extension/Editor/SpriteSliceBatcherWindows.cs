@@ -22,6 +22,10 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         private const string _paddingX = "Padding X";
         private const string _paddingY = "Padding Y";
 
+        private const string _ignoreEmptyCells = "Ignore Empty Cells";
+
+        private readonly Vector2 _drawArea = new(0, 50);
+
         private readonly List<Texture2D> _textures = new();
         private readonly List<ProcessResult> _results = new();
 
@@ -32,12 +36,13 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         {
             return new()
             {
-                [_cellSizeX] = new() { value = "32" },
-                [_cellSizeY] = new() { value = "32" },
-                [_offsetX] = new() { value = "0" },
-                [_offsetY] = new() { value = "0" },
-                [_paddingX] = new() { value = "0" },
-                [_paddingY] = new() { value = "0" }
+                [_cellSizeX] = new() { value = 32 },
+                [_cellSizeY] = new() { value = 32 },
+                [_offsetX] = new() { value = 0 },
+                [_offsetY] = new() { value = 0 },
+                [_paddingX] = new() { value = 0 },
+                [_paddingY] = new() { value = 0 },
+                [_ignoreEmptyCells] = new() { value = true }
             };
         }
 
@@ -81,7 +86,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             if (texture != null)
                 AddTexture(texture);
 
-            Rect dropArea = GUILayoutUtility.GetRect(0f, 50f, GUILayout.ExpandWidth(true));
+            Rect dropArea = GUILayoutUtility.GetRect(_drawArea.x, _drawArea.y, GUILayout.ExpandWidth(true));
 
             GUI.Box(dropArea, "Drag Textures Here");
             Event evt = Event.current;
@@ -151,9 +156,8 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         {
             _results.Clear();
 
-            if (!TryGetSettings(content, out SpriteSliceBatchSettings settings)) return;
-
-            var batcher = new SpriteSliceBatcher(settings);
+            var settings = GetSettings(content);
+            var batcher = new Texture2DSlicer(settings);
 
             foreach (Texture2D texture in _textures)
             {
@@ -180,36 +184,22 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             Repaint();
         }
 
-        private bool TryGetSettings(Dictionary<string, ContentDefinition> content, 
-            out SpriteSliceBatchSettings settings)
+        private SpriteSliceBatchSettings GetSettings(Dictionary<string, ContentDefinition> content)
         {
-            settings = null;
+            int cellWidth = (int)content[_cellSizeX].value;
+            int cellHeight = (int)content[_cellSizeY].value;
+            int offsetX = (int)content[_offsetX].value;
+            int offsetY = (int)content[_offsetY].value;
+            int paddingX = (int)content[_paddingX].value;
+            int paddingY = (int)content[_paddingY].value;
 
-            bool valid = true;
-
-            // && can be short circuit which the output values except cellWidth will not be assigned
-            // Using &= or & can prevent code short circuit
-            valid &= int.TryParse(content[_cellSizeX].value, out int cellWidth);
-            valid &= int.TryParse(content[_cellSizeY].value, out int cellHeight);
-            valid &= int.TryParse(content[_offsetX].value, out int offsetX);
-            valid &= int.TryParse(content[_offsetY].value, out int offsetY);
-            valid &= int.TryParse(content[_paddingX].value, out int paddingX);
-            valid &= int.TryParse(content[_paddingY].value, out int paddingY);
-
-            if (!valid)
-            {
-                EditorUtility.DisplayDialog("Invalid Settings", "Please enter valid integer values.", "OK");
-                return false;
-            }
-
-            settings = new SpriteSliceBatchSettings
+            return new SpriteSliceBatchSettings
             {
                 cellSize = new Vector2Int(cellWidth, cellHeight),
                 offset = new Vector2Int(offsetX, offsetY),
-                padding = new Vector2Int(paddingX, paddingY)
+                padding = new Vector2Int(paddingX, paddingY),
+                ignoreEmptyCells = (bool)content[_ignoreEmptyCells].value
             };
-
-            return true;
         }
 
         private bool IsValidTexture(Texture2D texture)
