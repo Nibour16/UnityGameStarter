@@ -1,5 +1,3 @@
-using UnityEditor;
-
 namespace UnityGameStarter.EditorUtilities.Creator
 {
     public sealed class MetaScriptCreator : ScriptCreator
@@ -45,11 +43,5 @@ public sealed class {1} : ScriptCreatorWindow<{0}>
     }};
 }}"
         };
-
-        [MenuItem("Assets/Create/Scripting/ScriptCreator")]
-        private static void CreateCreator()
-        {
-            EditorWindowWithInputs.ShowWindow<MetaScriptCreatorWindow>();
-        }
     }
 }

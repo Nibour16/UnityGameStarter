@@ -1,5 +1,3 @@
-using UnityEditor;
-
 namespace UnityGameStarter.EditorUtilities.Creator.StateMachine
 {
     public class StateScriptCreator : ScriptCreator
@@ -27,11 +25,5 @@ public class {0} : BaseState
         // TODO: Exit logic for {0}
     }}
 }}";
-
-        [MenuItem("Assets/Create/Scripting/State Pattern/State")]
-        private static void CreateState()
-        {
-            EditorWindowWithInputs.ShowWindow<StateCreatorWindow>();
-        }
     }
 }

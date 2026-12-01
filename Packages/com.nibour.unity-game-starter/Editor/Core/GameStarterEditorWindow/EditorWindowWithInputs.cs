@@ -4,6 +4,10 @@ using UnityEngine;
 
 namespace UnityGameStarter.EditorUtilities
 {
+    /// <remarks>
+    /// Unity MenuItem cannot be inherited or auto-registered.
+    /// Each derived window MUST provide its own static MenuItem entry method.
+    /// </remarks>
     public abstract class EditorWindowWithInputs : ScrollableEditorWindow
     {
         #region Config

@@ -1,5 +1,3 @@
-using UnityEditor;
-
 namespace UnityGameStarter.EditorUtilities.Creator.StateMachine
 {
     public class StateMachineScriptCreator : ScriptCreator
@@ -23,11 +21,5 @@ public class {0} : BaseStateMachine
         throw new NotImplementedException();
     }}
 }}";
-
-        [MenuItem("Assets/Create/Scripting/State Pattern/State Machine")]
-        private static void CreateStateMachine()
-        {
-            EditorWindowWithInputs.ShowWindow<StateMachineCreatorWindow>();
-        }
     }
 }

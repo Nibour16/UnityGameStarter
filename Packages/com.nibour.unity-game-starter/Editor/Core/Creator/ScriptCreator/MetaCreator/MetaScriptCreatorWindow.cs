@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor;
 
 namespace UnityGameStarter.EditorUtilities.Creator
 {
@@ -20,5 +21,12 @@ namespace UnityGameStarter.EditorUtilities.Creator
             { "Target Script", new() { value = "DefaultScript"} },
             { "Creator Window Title", new() { value = "New Creator Window"} }
         };
+
+
+        [MenuItem("Assets/Create/Scripting/ScriptCreator")]
+        private static void CreateCreator()
+        {
+            ShowWindow<MetaScriptCreatorWindow>();
+        }
     }
 }

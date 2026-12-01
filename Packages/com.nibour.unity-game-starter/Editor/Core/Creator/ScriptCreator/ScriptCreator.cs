@@ -5,10 +5,6 @@ using UnityEditor;
 
 namespace UnityGameStarter.EditorUtilities.Creator 
 {
-    /// <remarks>
-    /// Unity MenuItem cannot be inherited or auto-registered.
-    /// Each derived creator MUST provide its own static MenuItem entry method.
-    /// </remarks>
     public abstract class ScriptCreator
     {
         /// <summary>
@@ -21,7 +17,7 @@ namespace UnityGameStarter.EditorUtilities.Creator
         /// <summary>
         /// All children will have the same method for creating entrance - creating script
         /// </summary>
-        public void CreateScript(MultipleScriptCreatorData creatorData)
+        internal void CreateScript(MultipleScriptCreatorData creatorData)
         {
             string folder = GetSelectedFolderPath();
 

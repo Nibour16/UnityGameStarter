@@ -1,3 +1,5 @@
+using UnityEditor;
+
 namespace UnityGameStarter.EditorUtilities.Creator.StateMachine
 {
     public class StateMachineCreatorWindow : ScriptCreatorWindow<StateMachineScriptCreator>
@@ -6,5 +8,13 @@ namespace UnityGameStarter.EditorUtilities.Creator.StateMachine
         protected override string FilesLabel => "State Machine Name";
 
         protected override ContentDefinition Files => new() { value = "NewStateMachine" };
+
+
+
+        [MenuItem("Assets/Create/Scripting/State Pattern/State Machine")]
+        private static void CreateStateMachine()
+        {
+            ShowWindow<StateMachineCreatorWindow>();
+        }
     }
 }

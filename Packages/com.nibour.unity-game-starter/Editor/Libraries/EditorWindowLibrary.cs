@@ -19,6 +19,7 @@ namespace UnityGameStarter.EditorUtilities
                 Vector2Int v => EditorGUILayout.Vector2IntField(label, v),
                 Vector3Int v => EditorGUILayout.Vector3IntField(label, v),
                 Color v => EditorGUILayout.ColorField(label, v),
+                Object v => EditorGUILayout.ObjectField(label, v, typeof(Object), true),
                 _ => value
             };
 
