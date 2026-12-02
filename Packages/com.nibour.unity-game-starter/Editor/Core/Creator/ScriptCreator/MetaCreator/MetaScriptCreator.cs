@@ -7,7 +7,7 @@ namespace UnityGameStarter.EditorUtilities.Creator
 using UnityGameStarter.EditorUtilities.ScriptCreator;
 using UnityGameStarter.EditorWindowUtilities;
 
-public sealed class {0} : BaseScriptCreator
+public sealed class {0} : ScriptCreator
 {{
     protected override string Template => 
 @""using UnityEngine;
@@ -16,12 +16,6 @@ public class New{2} : MonoBehaviour
 {{
 
 }}"";
-
-    [MenuItem(""Assets/Create/Scripting/{2}"")]
-    private static void Create()
-    {{
-        EditorWindowWithInputs.ShowWindow<{1}>();
-    }}
 }}";
 
         protected override string[] SecondaryTemplates => new[]
@@ -41,6 +35,12 @@ public sealed class {1} : ScriptCreatorWindow<{0}>
     {{
         
     }};
+
+    [MenuItem(""Assets/Create/Scripting/{2}"")]
+    private static void Create()
+    {{
+        EditorWindowWithInputs.ShowWindow<{1}>();
+    }}
 }}"
         };
     }
