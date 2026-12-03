@@ -34,7 +34,7 @@ namespace UnityGameStarter.FiniteStateMachine
         protected override void Update()
         {
             // Just update the current state there
-            currentState?.UpdateState();
+            currentState?.OnUpdate();
         }
         #endregion
 
@@ -64,9 +64,9 @@ namespace UnityGameStarter.FiniteStateMachine
 
             if (!reset && currentState == newState) return;
 
-            currentState?.ExitState();
+            currentState?.OnExit();
             currentState = newState;
-            currentState.EnterState();
+            currentState.OnEnter();
         }
 
         public override void SetState<T>(bool reset = false)

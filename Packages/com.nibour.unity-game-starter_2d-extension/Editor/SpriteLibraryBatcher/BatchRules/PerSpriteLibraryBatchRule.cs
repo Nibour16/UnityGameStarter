@@ -4,6 +4,8 @@ using UnityEngine;
 
 namespace UnityGameStarter.TwoDExtension.EditorUtilities
 {
+    [CreateAssetMenu(fileName = "NewPerSpriteLibraryBatchRule", 
+        menuName = "Unity Game Starter/Editor/Sprite Library Batch Rule/Per Sprite Library")]
     public class PerSpriteLibraryBatchRule : SpriteLibraryBatchRule
     {
         protected override SpriteLibraryCreationData[] Process(

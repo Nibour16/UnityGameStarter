@@ -18,12 +18,8 @@ namespace UnityGameStarter.FiniteStateMachine
         protected bool GetStateMachine<T>(out T stateMachine) where T : StateMachine
             => TypeLibrary.TryCast(this.stateMachine, out stateMachine);
 
-        protected abstract void OnEnter();
-        protected virtual void OnUpdate() { }
-        protected virtual void OnExit() { }
-
-        internal void EnterState() => OnEnter();
-        internal void UpdateState() => OnUpdate();
-        internal void ExitState() => OnExit();
+        protected internal virtual void OnEnter() { }
+        protected internal virtual void OnUpdate() { }
+        protected internal virtual void OnExit() { }
     }
 }

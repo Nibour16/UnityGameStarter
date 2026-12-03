@@ -7,17 +7,17 @@ namespace UnityGameStarter.FiniteStateMachine.EventState
     {
         public BaseEventState(StateMachine stateMachine) : base(stateMachine) { }
 
-        protected override void OnEnter()
+        protected internal override void OnEnter()
         {
             EventManager.Instance.Publish(new EnterStateEvent<T>());
         }
 
-        protected override void OnUpdate()
+        protected internal override void OnUpdate()
         {
             EventManager.Instance.Publish(new UpdateStateEvent<T>());
         }
 
-        protected override void OnExit()
+        protected internal override void OnExit()
         {
             EventManager.Instance.Publish(new ExitStateEvent<T>());
         }

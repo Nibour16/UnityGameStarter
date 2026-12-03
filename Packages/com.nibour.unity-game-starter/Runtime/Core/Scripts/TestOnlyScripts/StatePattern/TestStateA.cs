@@ -8,18 +8,18 @@ namespace UnityGameStarter.TestOnlyScripts.FiniteStateMachine
     {
         public TestStateA(StateMachine stateMachine) : base(stateMachine) { }
 
-        protected override void OnEnter()
+        protected internal override void OnEnter()
         {
             Debug.Log("Enter State A");
         }
 
-        protected override void OnUpdate()
+        protected internal override void OnUpdate()
         {
             if (Keyboard.current.spaceKey.wasPressedThisFrame)
                 stateMachine.SetState<TestStateB>();
         }
 
-        protected override void OnExit()
+        protected internal override void OnExit()
         {
             Debug.Log("Exit State A");
         }
