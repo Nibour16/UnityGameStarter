@@ -37,9 +37,6 @@ namespace UnityGameStarter.EditorUtilities
         /// <summary>
         /// Same as you do on OnGUI method, the base has defined the rules on scrolling in On GUI method
         /// </summary>
-        /// <remark>
-        /// You cannot override OnGUI method, override this method instead
-        /// </remark>>
         protected abstract void OnDrawContent();
     }
 }
