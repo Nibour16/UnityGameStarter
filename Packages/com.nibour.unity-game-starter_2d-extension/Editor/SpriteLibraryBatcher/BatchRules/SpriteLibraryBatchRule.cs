@@ -3,8 +3,7 @@ using UnityEngine;
 
 namespace UnityGameStarter.TwoDExtension.EditorUtilities
 {
-    [System.Serializable]
-    public abstract class SpriteLibraryCategoryRule
+    public abstract class SpriteLibraryBatchRule : ScriptableObject
     {
         public virtual bool Validate(Texture2D[] textures, out string error)
         {

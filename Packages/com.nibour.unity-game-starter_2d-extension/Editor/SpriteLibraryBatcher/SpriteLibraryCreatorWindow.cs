@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.U2D.Animation;
 using UnityGameStarter.EditorUtilities;
 using UnityGameStarter.EditorUtilities.Creator;
 
@@ -21,15 +20,17 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
                     "Category Rule",
                     new ContentDefinition()
                     {
-                        value = (SpriteLibraryCategoryRule)null
+                        value = null,
+                        ValueType = typeof(SpriteLibraryBatchRule)
                     }
                 },
-                
+
                 {
                     "Directory",
                     new ContentDefinition()
                     {
-                        value = (DefaultAsset)null
+                        value = null,
+                        ValueType = typeof(DefaultAsset)
                     }
                 }
             };
@@ -37,7 +38,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 
         protected override void OnCreate(Dictionary<string, ContentDefinition> content)
         {
-            if (content["Category Rule"].value is not SpriteLibraryCategoryRule rule)
+            if (content["Category Rule"].value is not SpriteLibraryBatchRule rule)
             {
                 Debug.LogError("No Category Rule selected.");
                 return;
@@ -66,6 +67,12 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             }
 
             SpriteLibraryCreator.Create(creationData);
+        }
+
+        [MenuItem("Tools/Unity Game Starter/Sprite Library Creator")]
+        private static void OpenWindow()
+        {
+            ShowWindow<SpriteLibraryCreatorWindow>();
         }
     }
 }

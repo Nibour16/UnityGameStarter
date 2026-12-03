@@ -63,12 +63,12 @@ namespace UnityGameStarter.EditorUtilities
 
             foreach (var fd in _content)
             {
-                fd.Value.value = EditorWindowLibrary.DrawField(fd.Key, fd.Value.value);
+                fd.Value.value = EditorWindowLibrary.DrawField(fd.Key, fd.Value.value, fd.Value.ValueType);
 
                 if (MakeSecondaryFileValuesEditable && fd.Value.secondaryValues != null)
                 {
                     foreach (var secondary in fd.Value.secondaryValues)
-                        EditorWindowLibrary.DrawField($"{fd.Key}.Sec", secondary);
+                        EditorWindowLibrary.DrawField($"{fd.Key}.Sec", secondary.value, secondary.type);
                 }
             }
         }

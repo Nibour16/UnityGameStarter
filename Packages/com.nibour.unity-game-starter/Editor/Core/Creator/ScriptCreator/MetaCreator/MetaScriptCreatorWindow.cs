@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEditor;
 
@@ -12,7 +13,7 @@ namespace UnityGameStarter.EditorUtilities.Creator
         protected override ContentDefinition Files => new() 
         {
             value = "NewScriptCreator",
-            secondaryValues = new[] { "NewScriptCreatorWindow" }
+            secondaryValues = new[] { new ValueTuple<object, Type>("NewScriptCreatorWindow", typeof(string) )}
         };
 
         protected override Dictionary<string, ContentDefinition> InitialCreatorContent => new()

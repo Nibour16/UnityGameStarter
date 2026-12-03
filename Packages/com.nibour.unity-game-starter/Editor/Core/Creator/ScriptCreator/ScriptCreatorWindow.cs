@@ -59,7 +59,7 @@ namespace UnityGameStarter.EditorUtilities.Creator
                 {
                     result.Add(new ScriptCreatorData
                     {
-                        fileName = (string)value,
+                        fileName = (string)value.value,
                         templateArgs = sharedArgs
                     });
                 }
