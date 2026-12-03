@@ -39,13 +39,13 @@ namespace UnityGameStarter.EditorUtilities.Creator
                     templateArgs = args.ToArray()
                 },
 
-                secondaryFiles = ParseSecondary(content)
+                secondaryFiles = GetSecondaryFiles(content)
             };
 
             Creator.CreateScript(creatorData);
         }
 
-        private ScriptCreatorData[] ParseSecondary(Dictionary<string, ContentDefinition> content)
+        private ScriptCreatorData[] GetSecondaryFiles(Dictionary<string, ContentDefinition> content)
         {
             List<ScriptCreatorData> result = new();
 

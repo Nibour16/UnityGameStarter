@@ -3,19 +3,15 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEditor.U2D.Sprites;
+using UnityGameStarter.EditorUtilities;
 
 namespace UnityGameStarter.TwoDExtension.EditorUtilities
 {
-    class Texture2DSlicer
+    public class Texture2DSlicer : AssetBatcher<SpriteSliceBatchSettings, Texture2D>
     {
-        private readonly SpriteSliceBatchSettings _settings;
+        public Texture2DSlicer(SpriteSliceBatchSettings settings) : base(settings) { }
 
-        internal Texture2DSlicer(SpriteSliceBatchSettings settings)
-        {
-            _settings = settings;
-        }
-
-        internal void Process(Texture2D texture)
+        public override void Process(Texture2D texture)
         {
             if (!IsValid(texture)) return;
 
@@ -58,23 +54,23 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             if (texture == null)
                 throw new ArgumentNullException(nameof(texture));
 
-            if (_settings == null)
-                throw new ArgumentNullException(nameof(_settings));
+            if (settings == null)
+                throw new ArgumentNullException(nameof(settings));
 
-            if (_settings.cellSize.x <= 0 || _settings.cellSize.y <= 0)
+            if (settings.cellSize.x <= 0 || settings.cellSize.y <= 0)
                 throw new ArgumentException("Cell size must be greater than zero.");
 
-            if (_settings.offset.x < 0 || _settings.offset.y < 0)
+            if (settings.offset.x < 0 || settings.offset.y < 0)
                 throw new ArgumentException("Offset cannot be negative.");
 
-            if (_settings.padding.x < 0 || _settings.padding.y < 0)
+            if (settings.padding.x < 0 || settings.padding.y < 0)
                 throw new ArgumentException("Padding cannot be negative.");
 
-            if (_settings.offset.x >= texture.width || _settings.offset.y >= texture.height)
+            if (settings.offset.x >= texture.width || settings.offset.y >= texture.height)
                 throw new ArgumentException("Offset is outside the texture bounds.");
 
-            if (texture.width - _settings.offset.x < _settings.cellSize.x ||
-                texture.height - _settings.offset.y < _settings.cellSize.y)
+            if (texture.width - settings.offset.x < settings.cellSize.x ||
+                texture.height - settings.offset.y < settings.cellSize.y)
             {
                 throw new ArgumentException("Texture does not contain a complete cell.");
             }
@@ -84,24 +80,24 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 
         private List<SpriteRect> GenerateSpriteRects(Texture2D texture, SpriteRect[] existingRects)
         {
-            bool ignoreEmptyCells = _settings.ignoreEmptyCells;
+            bool ignoreEmptyCells = settings.ignoreEmptyCells;
 
             if (ignoreEmptyCells && !texture.isReadable)
                 throw new InvalidOperationException($"Texture is not readable: {texture.name}");
 
             var result = new List<SpriteRect>();
 
-            int cellWidth = _settings.cellSize.x;
-            int cellHeight = _settings.cellSize.y;
+            int cellWidth = settings.cellSize.x;
+            int cellHeight = settings.cellSize.y;
 
-            int stepX = cellWidth + _settings.padding.x;
-            int stepY = cellHeight + _settings.padding.y;
+            int stepX = cellWidth + settings.padding.x;
+            int stepY = cellHeight + settings.padding.y;
 
-            int availableWidth = texture.width - _settings.offset.x;
-            int availableHeight = texture.height - _settings.offset.y;
+            int availableWidth = texture.width - settings.offset.x;
+            int availableHeight = texture.height - settings.offset.y;
 
-            int columns = (availableWidth + _settings.padding.x) / stepX;
-            int rows = (availableHeight + _settings.padding.y) / stepY;
+            int columns = (availableWidth + settings.padding.x) / stepX;
+            int rows = (availableHeight + settings.padding.y) / stepY;
 
             var pixels = ignoreEmptyCells ? texture.GetPixels32() : null;
 
@@ -109,10 +105,10 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             {
                 for (int column = 0; column < columns; column++)
                 {
-                    int x = _settings.offset.x + column * stepX;
+                    int x = settings.offset.x + column * stepX;
 
                     // Convert top-left grid coordinates to bottom-left SpriteRect coordinates.
-                    int y = texture.height - _settings.offset.y - cellHeight - row * stepY;
+                    int y = texture.height - settings.offset.y - cellHeight - row * stepY;
                     var rect = new Rect(x, y, cellWidth, cellHeight);
 
                     if (ignoreEmptyCells && IsEmptyCell(pixels, texture.width, rect)) continue;

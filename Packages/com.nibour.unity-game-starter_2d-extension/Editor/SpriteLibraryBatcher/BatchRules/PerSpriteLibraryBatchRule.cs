@@ -5,10 +5,10 @@ using UnityEngine;
 namespace UnityGameStarter.TwoDExtension.EditorUtilities
 {
     [CreateAssetMenu(fileName = "NewPerSpriteLibraryBatchRule", 
-        menuName = "Unity Game Starter/Editor/Sprite Library Batch Rule/Per Sprite Library")]
+        menuName = "Scriptable Objects/Unity Game Starter/Editor/Sprite Library Batch Rule/Per Sprite Library")]
     public class PerSpriteLibraryBatchRule : SpriteLibraryBatchRule
     {
-        protected override SpriteLibraryCreationData[] Process(
+        protected internal override SpriteLibraryCreationData[] GetData(
             Texture2D[] textures, Dictionary<string, HashSet<Sprite>> spriteGroups)
         {
             List<SpriteLibraryCreationData> results = new();

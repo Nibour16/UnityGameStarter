@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -10,6 +11,13 @@ namespace UnityGameStarter.EditorUtilities
     /// </remarks>
     public abstract class EditorWindowWithInputs : ScrollableEditorWindow
     {
+        protected struct ProcessResult<TItem>
+        {
+            public TItem item;
+            public bool success;
+            public string message;
+        }
+
         #region Config
         protected abstract string Title { get; }
         #endregion
@@ -50,9 +58,8 @@ namespace UnityGameStarter.EditorUtilities
         protected override void OnDrawContent()
         {
             DrawFields();
-            DrawButtons();
-
             GUILayout.Space(VerticalSpace);
+            DrawButtons();
         }
         #endregion
 
@@ -62,14 +69,17 @@ namespace UnityGameStarter.EditorUtilities
             InitializeIfNeededContent();
 
             foreach (var fd in _content)
-            {
-                fd.Value.value = EditorWindowLibrary.DrawField(fd.Key, fd.Value.value, fd.Value.ValueType);
+                DrawField(fd.Key, fd.Value);
+        }
 
-                if (MakeSecondaryFileValuesEditable && fd.Value.secondaryValues != null)
-                {
-                    foreach (var secondary in fd.Value.secondaryValues)
-                        EditorWindowLibrary.DrawField($"{fd.Key}.Sec", secondary.value, secondary.type);
-                }
+        protected void DrawField(string label, ContentDefinition content) 
+        {
+            content.value = EditorWindowLibrary.DrawField(label, content.value, content.ValueType);
+
+            if (MakeSecondaryFileValuesEditable && content.secondaryValues != null)
+            {
+                foreach (var (value, type) in content.secondaryValues)
+                    EditorWindowLibrary.DrawField($"{label}.Sec", value, type);
             }
         }
 
@@ -79,23 +89,94 @@ namespace UnityGameStarter.EditorUtilities
 
             foreach (var button in _buttons)
             {
-                bool enabled = button.Value.enabledCondition == null
-                    || button.Value.enabledCondition(_content);
+                DrawButton(button.Key, button.Value, out bool closed);
 
-                using (new EditorGUI.DisabledScope(!enabled))
+                if (closed) break;
+            }
+        }
+
+        protected void DrawButton(string label, ButtonDefinition button, out bool closed) 
+        {
+            closed = false;
+            
+            bool enabled = button.enabledCondition == null || button.enabledCondition(_content);
+
+            using (new EditorGUI.DisabledScope(!enabled))
+            {
+                if (GUILayout.Button(label))
                 {
-                    if (GUILayout.Button(button.Key))
-                    {
-                        button.Value.onClicked?.Invoke(_content);
+                    button.onClicked?.Invoke(_content);
 
-                        if (button.Value.closeOnClick)
-                        {
-                            Close();
-                            break;
-                        }
+                    if (button.closeOnClick)
+                    {
+                        Close();
+                        closed = true;
                     }
                 }
             }
+        }
+        #endregion
+
+        #region Processing
+        protected void DrawResults<TItem>(IList<ProcessResult<TItem>> results, float labelWidth = 180f)
+        {
+            EditorGUILayout.LabelField("Processing Results", EditorStyles.boldLabel);
+
+            if (results.Count == 0)
+            {
+                EditorGUILayout.HelpBox("No processing results yet.", MessageType.Info);
+                return;
+            }
+
+            foreach (var result in results)
+            {
+                EditorGUILayout.BeginHorizontal();
+
+                EditorWindowLibrary.DrawField(result.item, typeof(TItem), false);
+                EditorGUILayout.LabelField(result.message, GUILayout.Width(labelWidth));
+
+                EditorGUILayout.EndHorizontal();
+            }
+        }
+
+        protected void Process<TBatcher, TItem, TSettings>(
+            IList<ProcessResult<TItem>> results, IList<TItem> items, Dictionary<string, ContentDefinition> content)
+            where TSettings : class where TBatcher : AssetBatcher<TSettings, TItem>
+        {
+            results.Clear();
+
+            var settings = GetSettings<TSettings>(content);
+            TBatcher batcher = Activator.CreateInstance(typeof(TBatcher), settings) as TBatcher;
+
+            foreach (TItem item in items)
+            {
+                var result = new ProcessResult<TItem> { item = item };
+
+                try
+                {
+                    batcher.Process(item);
+
+                    result.success = true;
+                    result.message = "Success";
+                }
+                catch (Exception exception)
+                {
+                    result.success = false;
+                    result.message = exception.Message;
+
+                    Debug.LogException(exception);
+                }
+
+                results.Add(result);
+            }
+
+            Repaint();
+        }
+
+        protected virtual TSettings GetSettings<TSettings>(Dictionary<string, ContentDefinition> content)
+            where TSettings : class
+        { 
+            throw new NotImplementedException("Please implement this method if using it");
         }
         #endregion
 

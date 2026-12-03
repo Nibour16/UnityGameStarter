@@ -8,6 +8,12 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 {
     public class SpriteLibraryCreatorWindow : CreatorWindow
     {
+        private const string _categoryRule = "Category Rule";
+        private const string _directory = "Directory Folder";
+
+        private readonly Vector2 _drawArea = new(0, 50);
+        private readonly List<Texture2D> _textures = new();
+
         protected override string Title => "Sprite Library Creator";
         protected override float VerticalSpace => 10f;
         protected override Vector2 MinimumWindowSize => new(350f, 200f);
@@ -17,16 +23,15 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             return new()
             {
                 {
-                    "Category Rule",
+                    _categoryRule,
                     new ContentDefinition()
                     {
                         value = null,
                         ValueType = typeof(SpriteLibraryBatchRule)
                     }
                 },
-
                 {
-                    "Directory",
+                    _directory,
                     new ContentDefinition()
                     {
                         value = null,
@@ -36,18 +41,26 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             };
         }
 
+        protected override void OnDrawContent()
+        {
+            EditorWindowLibrary.DrawList<Texture2D, TextureImporter>(_textures, _drawArea, "Texture");
+            GUILayout.Space(VerticalSpace);
+
+            base.OnDrawContent();
+        }
+
         protected override void OnCreate(Dictionary<string, ContentDefinition> content)
         {
-            if (content["Category Rule"].value is not SpriteLibraryBatchRule rule)
+            if (content[_categoryRule].value is not SpriteLibraryBatchRule rule)
             {
                 Debug.LogError("No Category Rule selected.");
                 return;
             }
 
-            DefaultAsset directoryAsset = content["Directory"].value as DefaultAsset;
+            DefaultAsset directoryAsset = content[_directory].value as DefaultAsset;
             string directory = directoryAsset != null? AssetDatabase.GetAssetPath(directoryAsset) : "Assets";
 
-            Texture2D[] textures = null;
+            Texture2D[] textures = _textures.ToArray();
             Dictionary<string, HashSet<Sprite>> spriteGroups = new();
 
             if (!rule.Validate(textures, out string error))

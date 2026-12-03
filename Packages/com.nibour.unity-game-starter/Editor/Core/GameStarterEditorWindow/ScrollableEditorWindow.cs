@@ -19,6 +19,10 @@ namespace UnityGameStarter.EditorUtilities
             {
                 OnDrawContent();
             }
+            catch (ExitGUIException)
+            {
+                throw;
+            }
             catch (System.Exception e)
             {
                 Debug.LogError("[Unity Game Starter] GUI content drawing failed", this);

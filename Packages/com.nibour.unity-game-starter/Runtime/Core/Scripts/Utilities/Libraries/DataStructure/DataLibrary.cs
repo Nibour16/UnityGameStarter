@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace UnityGameStarter.DataStructure 
 {
-    public static class DictionaryLibrary
+    public static class DataLibrary
     {
         public static void AddRangeSafe<TKey, TValue>(
             this IDictionary<TKey, TValue> target, IEnumerable<KeyValuePair<TKey, TValue>> items)
@@ -18,6 +18,17 @@ namespace UnityGameStarter.DataStructure
                     target.Add(kvp.Key, kvp.Value);
                 }
             }
+        }
+
+        public static bool Contains<T>(this IList<T> list, T item, int excludedIndex)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (i != excludedIndex && EqualityComparer<T>.Default.Equals(list[i], item))
+                    return true;
+            }
+
+            return false;
         }
     }
 }

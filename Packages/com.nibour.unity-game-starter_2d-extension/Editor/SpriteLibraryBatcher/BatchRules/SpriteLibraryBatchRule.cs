@@ -27,14 +27,9 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             return true;
         }
 
-        internal void DrawSettings() => HandleSettingsDrawing();
-        protected virtual void HandleSettingsDrawing() { }
+        protected internal virtual void DrawSettings() { }
 
-        internal SpriteLibraryCreationData[] GetData(
-            Texture2D[] textures, Dictionary<string, HashSet<Sprite>> spriteGroups) 
-            => Process(textures, spriteGroups);
-
-        protected abstract SpriteLibraryCreationData[] Process(
+        protected internal abstract SpriteLibraryCreationData[] GetData(
             Texture2D[] textures, Dictionary<string, HashSet<Sprite>> spriteGroups);
     }
 }
