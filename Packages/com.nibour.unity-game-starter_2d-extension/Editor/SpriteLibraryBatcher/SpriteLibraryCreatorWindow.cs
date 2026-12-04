@@ -18,9 +18,9 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         protected override float VerticalSpace => 10f;
         protected override Vector2 MinimumWindowSize => new(350f, 200f);
 
-        protected override Dictionary<string, ContentDefinition> Content()
+        protected override Dictionary<string, ContentDefinition> Content
         {
-            return new()
+            get => new()
             {
                 {
                     _categoryRule,
@@ -43,6 +43,12 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 
         protected override void OnDrawContent()
         {
+            if (Content[_categoryRule].value is SpriteLibraryBatchRule rule)
+            {
+                rule.DrawSettings();
+                GUILayout.Space(VerticalSpace);
+            }
+
             EditorWindowLibrary.DrawList<Texture2D, TextureImporter>(_textures, _drawArea, "Texture");
             GUILayout.Space(VerticalSpace);
 
@@ -61,7 +67,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             string directory = directoryAsset != null? AssetDatabase.GetAssetPath(directoryAsset) : "Assets";
 
             Texture2D[] textures = _textures.ToArray();
-            Dictionary<string, HashSet<Sprite>> spriteGroups = new();
+            Dictionary<string, HashSet<Sprite>> spriteGroups = CollectSpriteGroups(textures);
 
             if (!rule.Validate(textures, out string error))
             {
@@ -80,6 +86,31 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             }
 
             SpriteLibraryCreator.Create(creationData);
+        }
+
+        private Dictionary<string, HashSet<Sprite>> CollectSpriteGroups(Texture2D[] textures)
+        {
+            Dictionary<string, HashSet<Sprite>> spriteGroups = new();
+
+            foreach (Texture2D texture in textures)
+            {
+                if (texture == null) continue;
+
+                string path = AssetDatabase.GetAssetPath(texture);
+                if (string.IsNullOrEmpty(path)) continue;
+
+                HashSet<Sprite> sprites = new();
+
+                foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(path))
+                {
+                    if (asset is Sprite sprite)
+                        sprites.Add(sprite);
+                }
+
+                spriteGroups[path] = sprites;
+            }
+
+            return spriteGroups;
         }
 
         [MenuItem("Tools/Unity Game Starter/Sprite Library Creator")]

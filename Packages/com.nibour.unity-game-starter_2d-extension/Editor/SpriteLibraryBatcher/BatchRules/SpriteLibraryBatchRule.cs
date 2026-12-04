@@ -5,7 +5,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 {
     public abstract class SpriteLibraryBatchRule : ScriptableObject
     {
-        public virtual bool Validate(Texture2D[] textures, out string error)
+        internal bool Validate(Texture2D[] textures, out string error)
         {
             error = null;
 

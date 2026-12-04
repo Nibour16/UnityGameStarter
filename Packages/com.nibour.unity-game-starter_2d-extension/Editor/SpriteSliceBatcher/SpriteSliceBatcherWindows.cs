@@ -25,9 +25,9 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         protected override string Title => "Sprite Slice Batcher";
         protected override Vector2 MinimumWindowSize => new(500f, 400f);
 
-        protected override Dictionary<string, ContentDefinition> Content()
+        protected override Dictionary<string, ContentDefinition> Content
         {
-            return new()
+            get => new()
             {
                 [_cellSizeX] = new() { value = 32 },
                 [_cellSizeY] = new() { value = 32 },

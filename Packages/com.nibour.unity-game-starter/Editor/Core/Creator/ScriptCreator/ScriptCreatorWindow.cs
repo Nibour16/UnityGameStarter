@@ -11,17 +11,20 @@ namespace UnityGameStarter.EditorUtilities.Creator
         protected abstract ContentDefinition Files { get; }
         protected virtual Dictionary<string, ContentDefinition> InitialCreatorContent => new();
 
-        protected override Dictionary<string, ContentDefinition> Content() 
+        protected override Dictionary<string, ContentDefinition> Content
         {
-            Dictionary<string, ContentDefinition> result = new()
+            get 
             {
-                { FilesLabel, Files }
-            };
+                Dictionary<string, ContentDefinition> result = new()
+                {
+                    { FilesLabel, Files }
+                };
 
-            foreach (var pair in InitialCreatorContent)
-                result.Add(pair.Key, pair.Value);
+                foreach (var pair in InitialCreatorContent)
+                    result.Add(pair.Key, pair.Value);
 
-            return result;
+                return result;
+            }
         }
 
         protected override void OnCreate(Dictionary<string, ContentDefinition> content)

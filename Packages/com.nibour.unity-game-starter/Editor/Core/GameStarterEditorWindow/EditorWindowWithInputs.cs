@@ -18,23 +18,21 @@ namespace UnityGameStarter.EditorUtilities
             public string message;
         }
 
+        private Dictionary<string, ContentDefinition> _content;
+        private bool _contentInitialized = false;
+
+        private Dictionary<string, ButtonDefinition> _buttons;
+        private bool _buttonsInitialized = false;
+
         #region Config
         protected abstract string Title { get; }
-        #endregion
-
-        #region Definitions (immutable config)
-        protected virtual bool MakeSecondaryFileValuesEditable => false;
-
-        protected abstract Dictionary<string, ContentDefinition> Content();   // Initial
-        private Dictionary<string, ContentDefinition> _content; // Resolved
-        private bool _contentInitialized;
-
-        protected abstract Dictionary<string, ButtonDefinition> Buttons { get; }   // Initial
-        private Dictionary<string, ButtonDefinition> _buttons; // Resolved
-        private bool _buttonsInitialized;
+        
+        protected abstract Dictionary<string, ContentDefinition> Content { get; }
+        protected abstract Dictionary<string, ButtonDefinition> Buttons { get; }
 
         protected virtual float VerticalSpace => 10f;
         protected virtual Vector2 MinimumWindowSize => new(300f, 70f);
+        protected virtual bool MakeSecondaryFileValuesEditable => false;
         #endregion
 
         #region Unity lifecycle
@@ -185,7 +183,7 @@ namespace UnityGameStarter.EditorUtilities
         {
             if (_contentInitialized) return;
 
-            _content = Content() ?? new Dictionary<string, ContentDefinition>();
+            _content = Content ?? new Dictionary<string, ContentDefinition>();
             _contentInitialized = true;
         }
 
