@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityGameStarter.EditorUtilities;
 using UnityGameStarter.EditorUtilities.Creator;
 
-namespace UnityGameStarter.TwoDExtension.EditorUtilities
+namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
 {
     public class SpriteLibraryCreatorWindow : CreatorWindow
     {
@@ -22,21 +22,15 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         {
             get => new()
             {
+                [_categoryRule] = new ContentDefinition()
                 {
-                    _categoryRule,
-                    new ContentDefinition()
-                    {
-                        value = null,
-                        ValueType = typeof(SpriteLibraryBatchRule)
-                    }
+                    value = null,
+                    ValueType = typeof(SpriteLibraryBatchRule)
                 },
+                [_directory] = new ContentDefinition()
                 {
-                    _directory,
-                    new ContentDefinition()
-                    {
-                        value = null,
-                        ValueType = typeof(DefaultAsset)
-                    }
+                    value = null,
+                    ValueType = typeof(DefaultAsset)
                 }
             };
         }

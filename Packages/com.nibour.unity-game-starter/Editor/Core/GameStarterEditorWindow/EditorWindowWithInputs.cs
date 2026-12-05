@@ -76,8 +76,11 @@ namespace UnityGameStarter.EditorUtilities
 
             if (MakeSecondaryFileValuesEditable && content.secondaryValues != null)
             {
-                foreach (var (value, type) in content.secondaryValues)
-                    EditorWindowLibrary.DrawField($"{label}.Sec", value, type);
+                for(int i = 0; i < content.secondaryValues.Length; i++) 
+                {
+                    content.secondaryValues[i].value = EditorWindowLibrary.DrawField(
+                        $"{label}.Sec", content.secondaryValues[i].value, content.secondaryValues[i].type);
+                }
             }
         }
 

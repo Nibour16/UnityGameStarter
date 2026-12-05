@@ -1,50 +1,26 @@
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 
-namespace UnityGameStarter.TwoDExtension.EditorUtilities
+namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
 {
     //[CreateAssetMenu(fileName = "PerSpriteLibraryBatchRule", 
         //menuName = "Scriptable Objects/Unity Game Starter/Editor/Sprite Library Batch Rule/Per Sprite Library")]
     public class PerSpriteLibraryBatchRule : SpriteLibraryBatchRule
     {
-        protected internal override SpriteLibraryCreationData[] GetData(
-            Texture2D[] textures, Dictionary<string, HashSet<Sprite>> spriteGroups)
+        protected override Dictionary<string, Dictionary<string, Sprite>> GetCategories(
+            Texture2D texture, HashSet<Sprite> sprites)
         {
-            List<SpriteLibraryCreationData> results = new();
+            Dictionary<string, Sprite> labels = new();
 
-            foreach (Texture2D texture in textures)
+            foreach (Sprite sprite in sprites)
             {
-                if (texture == null) continue;
+                if (sprite == null) continue;
 
-                string texturePath = AssetDatabase.GetAssetPath(texture);
-
-                if (!spriteGroups.TryGetValue(texturePath, out HashSet<Sprite> sprites)) continue;
-
-                if (sprites.Count == 0) continue;
-
-                Dictionary<string, Dictionary<string, Sprite>> categories = new();
-                Dictionary<string, Sprite> labels = new();
-
-                foreach (Sprite sprite in sprites)
-                {
-                    if (sprite == null) continue;
-
-                    labels[sprite.name] = sprite;
-                }
-
-                if (labels.Count == 0) continue;
-
-                categories.Add(texture.name, labels);
-
-                results.Add(new SpriteLibraryCreationData
-                {
-                    libraryName = texture.name,
-                    categories = categories
-                });
+                labels[sprite.name] = sprite;
             }
 
-            return results.ToArray();
+            return labels.Count == 0? null : 
+                new Dictionary<string, Dictionary<string, Sprite>> { [texture.name] = labels };
         }
     }
 }

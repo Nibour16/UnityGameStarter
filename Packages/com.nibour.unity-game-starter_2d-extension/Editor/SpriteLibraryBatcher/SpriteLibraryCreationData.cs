@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.U2D.Animation;
 
-namespace UnityGameStarter.TwoDExtension.EditorUtilities
+namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
 {
     public struct SpriteLibraryCreationData
     {

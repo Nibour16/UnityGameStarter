@@ -1,7 +1,8 @@
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
-namespace UnityGameStarter.TwoDExtension.EditorUtilities
+namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
 {
     public abstract class SpriteLibraryBatchRule : ScriptableObject
     {
@@ -27,9 +28,38 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             return true;
         }
 
+        internal SpriteLibraryCreationData[] GetData(
+            Texture2D[] textures, Dictionary<string, HashSet<Sprite>> spriteGroups)
+        {
+            List<SpriteLibraryCreationData> results = new();
+
+            foreach (Texture2D texture in textures)
+            {
+                if (texture == null) continue;
+
+                string texturePath = AssetDatabase.GetAssetPath(texture);
+
+                if (!spriteGroups.TryGetValue(texturePath, out HashSet<Sprite> sprites)) continue;
+
+                if (sprites.Count == 0) continue;
+
+                Dictionary<string, Dictionary<string, Sprite>> categories = GetCategories(texture, sprites);
+
+                if (categories == null || categories.Count == 0) continue;
+
+                results.Add(new SpriteLibraryCreationData
+                {
+                    libraryName = texture.name,
+                    categories = categories
+                });
+            }
+
+            return results.ToArray();
+        }
+
         protected internal virtual void DrawSettings() { }
 
-        protected internal abstract SpriteLibraryCreationData[] GetData(
-            Texture2D[] textures, Dictionary<string, HashSet<Sprite>> spriteGroups);
+        protected abstract Dictionary<string, Dictionary<string, Sprite>> GetCategories(
+            Texture2D texture, HashSet<Sprite> sprites);
     }
 }

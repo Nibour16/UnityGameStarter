@@ -4,18 +4,11 @@ using UnityEditor;
 using UnityEngine;
 using UnityGameStarter.EditorUtilities;
 
-namespace UnityGameStarter.TwoDExtension.EditorUtilities
+namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteSlicing
 {
     public class SpriteSliceBatcherWindows : EditorWindowWithInputs
     {
         private const string _batchingRule = "Batching Rule";
-        
-        private const string _cellSizeX = "Cell Size X";
-        private const string _cellSizeY = "Cell Size Y";
-        private const string _offsetX = "Offset X";
-        private const string _offsetY = "Offset Y";
-        private const string _paddingX = "Padding X";
-        private const string _paddingY = "Padding Y";
 
         private const string _ignoreEmptyCells = "Ignore Empty Cells";
 
@@ -31,13 +24,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         {
             get => new()
             {
-                [_batchingRule] = new() { value = null, ValueType = typeof(SpriteBatchingRule)},
-                [_cellSizeX] = new() { value = 32 },
-                [_cellSizeY] = new() { value = 32 },
-                [_offsetX] = new() { value = 0 },
-                [_offsetY] = new() { value = 0 },
-                [_paddingX] = new() { value = 0 },
-                [_paddingY] = new() { value = 0 },
+                [_batchingRule] = new() { value = null, ValueType = typeof(SpriteBatchRule) },
                 [_ignoreEmptyCells] = new() { value = true }
             };
         }
@@ -79,19 +66,9 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             if (!typeof(TSettings).IsAssignableFrom(typeof(SpriteSliceBatchSettings)))
                 throw new NotSupportedException($"Unsupported settings type: {typeof(TSettings)}");
 
-            int cellWidth = (int)content[_cellSizeX].value;
-            int cellHeight = (int)content[_cellSizeY].value;
-            int offsetX = (int)content[_offsetX].value;
-            int offsetY = (int)content[_offsetY].value;
-            int paddingX = (int)content[_paddingX].value;
-            int paddingY = (int)content[_paddingY].value;
-
             object settings = new SpriteSliceBatchSettings
             {
-                rule = (SpriteBatchingRule)content[_batchingRule].value,
-                cellSize = new Vector2Int(cellWidth, cellHeight),
-                offset = new Vector2Int(offsetX, offsetY),
-                padding = new Vector2Int(paddingX, paddingY),
+                rule = (SpriteBatchRule)content[_batchingRule].value,
                 ignoreEmptyCells = (bool)content[_ignoreEmptyCells].value
             };
 
