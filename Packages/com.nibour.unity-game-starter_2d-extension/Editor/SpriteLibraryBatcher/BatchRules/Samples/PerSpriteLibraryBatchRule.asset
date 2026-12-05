@@ -10,5 +10,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0cf8812530ee5dc4b93465fe5e8d43b0, type: 3}
-  m_Name: DefaultPerSpriteLibraryBatchRule
+  m_Name: PerSpriteLibraryBatchRule
   m_EditorClassIdentifier: UnityGameStarter.2DExtension.Editor::UnityGameStarter.TwoDExtension.EditorUtilities.PerSpriteLibraryBatchRule
