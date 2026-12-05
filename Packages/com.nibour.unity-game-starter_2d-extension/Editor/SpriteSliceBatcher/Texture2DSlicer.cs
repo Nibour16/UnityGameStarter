@@ -71,9 +71,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 
             if (texture.width - settings.offset.x < settings.cellSize.x ||
                 texture.height - settings.offset.y < settings.cellSize.y)
-            {
                 throw new ArgumentException("Texture does not contain a complete cell.");
-            }
 
             return true;
         }
@@ -90,14 +88,11 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             int cellWidth = settings.cellSize.x;
             int cellHeight = settings.cellSize.y;
 
-            int stepX = cellWidth + settings.padding.x;
-            int stepY = cellHeight + settings.padding.y;
+            int stepX = settings.CellStep.x;
+            int stepY = settings.CellStep.y;
 
-            int availableWidth = texture.width - settings.offset.x;
-            int availableHeight = texture.height - settings.offset.y;
-
-            int columns = (availableWidth + settings.padding.x) / stepX;
-            int rows = (availableHeight + settings.padding.y) / stepY;
+            int columns = texture.GetColumn(settings.offset, settings.padding, stepX);
+            int rows = texture.GetRow(settings.offset, settings.padding, stepY);
 
             var pixels = ignoreEmptyCells ? texture.GetPixels32() : null;
 
@@ -115,7 +110,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 
                     var spriteRect = new SpriteRect
                     {
-                        name = $"{texture.name}_{row}_{column}",
+                        name = settings.rule.GetSpriteName(texture, new Vector2Int(columns, rows)),
                         rect = rect,
                         spriteID = GetSpriteId(rect, existingRects)
                     };
@@ -151,8 +146,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
                 {
                     int index = y * textureWidth + x;
 
-                    if (pixels[index].a > 0)
-                        return false;
+                    if (pixels[index].a > 0) return false;
                 }
             }
 

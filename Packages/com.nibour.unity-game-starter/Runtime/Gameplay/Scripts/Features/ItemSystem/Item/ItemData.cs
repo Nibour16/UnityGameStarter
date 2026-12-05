@@ -1,10 +1,11 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityGameStarter.CommonData;
 
 namespace UnityGameStarter.Gameplay.Item 
 {
-    [CreateAssetMenu(fileName = "ItemData", menuName = "Scriptable Objects/Unity Game Starter/Gameplay/Item Data")]
+    [CreateAssetMenu(fileName = "ItemData", menuName = SOMenuPathData.gameplay + "/Item Data")]
     public class ItemData : ScriptableObject
     {
         [Header("Basic Properties")]

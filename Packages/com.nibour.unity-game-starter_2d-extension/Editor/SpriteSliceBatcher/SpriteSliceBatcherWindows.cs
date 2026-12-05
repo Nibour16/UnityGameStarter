@@ -8,6 +8,8 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 {
     public class SpriteSliceBatcherWindows : EditorWindowWithInputs
     {
+        private const string _batchingRule = "Batching Rule";
+        
         private const string _cellSizeX = "Cell Size X";
         private const string _cellSizeY = "Cell Size Y";
         private const string _offsetX = "Offset X";
@@ -29,6 +31,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         {
             get => new()
             {
+                [_batchingRule] = new() { value = null, ValueType = typeof(SpriteBatchingRule)},
                 [_cellSizeX] = new() { value = 32 },
                 [_cellSizeY] = new() { value = 32 },
                 [_offsetX] = new() { value = 0 },
@@ -85,6 +88,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 
             object settings = new SpriteSliceBatchSettings
             {
+                rule = (SpriteBatchingRule)content[_batchingRule].value,
                 cellSize = new Vector2Int(cellWidth, cellHeight),
                 offset = new Vector2Int(offsetX, offsetY),
                 padding = new Vector2Int(paddingX, paddingY),

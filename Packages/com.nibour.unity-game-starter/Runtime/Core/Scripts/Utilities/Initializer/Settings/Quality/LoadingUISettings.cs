@@ -1,10 +1,10 @@
 using UnityEngine;
+using UnityGameStarter.CommonData;
 using UnityGameStarter.UI;
 
 namespace UnityGameStarter.StarterSettings.Quality
 {
-    [CreateAssetMenu(fileName = "NewLoadingUISettings",
-    menuName = "Scriptable Objects/Unity Game Starter/Quality/Loading UI Setting")]
+    [CreateAssetMenu(fileName = "NewLoadingUISettings", menuName = SOMenuPathData.quality + "/Loading UI Setting")]
     public sealed class LoadingUISettings : ScriptableObject, IStarterSetting
     {
         [SerializeField] private UIRoot loadingUIRoot;

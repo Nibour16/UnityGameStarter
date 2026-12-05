@@ -1,9 +1,9 @@
 using UnityEngine;
+using UnityGameStarter.CommonData;
 
 namespace UnityGameStarter.StarterSettings.Quality
 {
-    [CreateAssetMenu(fileName = "NewFPSSetting", 
-        menuName = "Scriptable Objects/Unity Game Starter/Quality/FPS Setting")]
+    [CreateAssetMenu(fileName = "NewFPSSetting", menuName = SOMenuPathData.quality + "/FPS Setting")]
     public class FPSSettings : ScriptableObject, IStarterSetting
     {
         [Header("Performance")]

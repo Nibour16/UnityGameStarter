@@ -1,14 +1,18 @@
 using UnityEngine;
+using UnityGameStarter.CommonData;
 
-[CreateAssetMenu(fileName = "GameplayData", menuName = "Scriptable Objects/Unity Game Starter/Gameplay Data")]
-public class GameplayData : ScriptableObject
+namespace UnityGameStarter.Gameplay 
 {
-    [Min(0f)] public float gameTimeScale = 1f;
-
-    public readonly float initialGameTimeScale = 1f;
-
-    public GameplayData() 
+    [CreateAssetMenu(fileName = "GameplayData", menuName = SOMenuPathData.gameplay + "/GameplayData")]
+    public class GameplayData : ScriptableObject
     {
-        initialGameTimeScale = gameTimeScale;
+        [Min(0f)] public float gameTimeScale = 1f;
+
+        public readonly float initialGameTimeScale = 1f;
+
+        public GameplayData()
+        {
+            initialGameTimeScale = gameTimeScale;
+        }
     }
 }
