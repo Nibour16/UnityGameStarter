@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
+//using UnityGameStarter.CommonData;
 
 namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
 {
     //[CreateAssetMenu(fileName = "PerSpriteLibraryBatchRule", 
-        //menuName = "Scriptable Objects/Unity Game Starter/Editor/Sprite Library Batch Rule/Per Sprite Library")]
+        //menuName = SOMenuPathData.editor + "/Sprite Library Batch Rule/Per Sprite Library")]
     public class PerSpriteLibraryBatchRule : SpriteLibraryBatchRule
     {
         protected override Dictionary<string, Dictionary<string, Sprite>> GetCategories(

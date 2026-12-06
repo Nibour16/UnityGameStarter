@@ -8,12 +8,9 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteSlicing
 {
     public class SpriteSliceBatcherWindows : EditorWindowWithInputs
     {
-        private const string _batchingRule = "Batching Rule";
-
         private const string _ignoreEmptyCells = "Ignore Empty Cells";
 
         private readonly Vector2 _drawArea = new(0, 50);
-
         private readonly List<Texture2D> _textures = new();
         private readonly List<ProcessResult<Texture2D>> _results = new();
 
@@ -24,7 +21,6 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteSlicing
         {
             get => new()
             {
-                [_batchingRule] = new() { value = null, ValueType = typeof(SpriteBatchRule) },
                 [_ignoreEmptyCells] = new() { value = true }
             };
         }
@@ -44,6 +40,8 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteSlicing
         [MenuItem("Tools/Unity Game Starter/Sprite Slice Batcher")]
         public static void OpenWindow()
         {
+            if (!SpriteBatchRuleOffer.RuleValid) return;
+
             ShowWindow<SpriteSliceBatcherWindows>();
         }
 
@@ -68,7 +66,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteSlicing
 
             object settings = new SpriteSliceBatchSettings
             {
-                rule = (SpriteBatchRule)content[_batchingRule].value,
+                rule = SpriteBatchRuleOffer.Rule,
                 ignoreEmptyCells = (bool)content[_ignoreEmptyCells].value
             };
 

@@ -2,8 +2,10 @@
     "name": "UnityGameStarter.2DExtension.Editor",
     "rootNamespace": "UnityGameStarter.TwoDExtension.EditorUtilities",
     "references": [
+        "UnityGameStarter",
         "UnityGameStarter.Data",
         "UnityGameStarter.Editor",
+        "UnityGameStarter.Runtime",
         "UnityGameStarter.2DExtension.Runtime",
         "Unity.2D.Sprite.Editor",
         "Unity.2D.Animation.Runtime",

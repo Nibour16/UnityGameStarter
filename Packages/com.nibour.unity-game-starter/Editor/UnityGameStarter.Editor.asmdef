@@ -2,9 +2,10 @@
     "name": "UnityGameStarter.Editor",
     "rootNamespace": "UnityGameStarter.EditorUtilities",
     "references": [
-        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:b74bc6c6c8d36d94a82b24faa660f554",
         "GUID:30c2992b3da6d8242b7c545e9a2afb5f",
-        "GUID:29427c75fc527de4fb59524eeb39c6da"
+        "GUID:29427c75fc527de4fb59524eeb39c6da",
+        "GUID:75469ad4d38634e559750d17036d5f7c"
     ],
     "includePlatforms": [
         "Editor"

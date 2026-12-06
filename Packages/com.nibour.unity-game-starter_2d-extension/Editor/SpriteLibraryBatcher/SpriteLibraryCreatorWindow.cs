@@ -110,6 +110,8 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
         [MenuItem("Tools/Unity Game Starter/Sprite Library Creator")]
         private static void OpenWindow()
         {
+            if (!SpriteBatchRuleOffer.RuleValid) return;
+
             ShowWindow<SpriteLibraryCreatorWindow>();
         }
     }

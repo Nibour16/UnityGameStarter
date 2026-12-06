@@ -1,7 +1,9 @@
 {
     "name": "UnityGameStarter.Data",
     "rootNamespace": "UnityGameStarter",
-    "references": [],
+    "references": [
+        "GUID:b74bc6c6c8d36d94a82b24faa660f554"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

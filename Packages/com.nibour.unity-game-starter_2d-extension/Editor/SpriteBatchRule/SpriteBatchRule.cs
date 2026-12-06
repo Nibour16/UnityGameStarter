@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 using UnityGameStarter.CommonData;
 
@@ -18,11 +21,113 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         public int GetColumn(Texture2D texture) => texture.GetColumn(cellSize.x, padding.x, offset);
         public int GetRow(Texture2D texture) => texture.GetRow(cellSize.y, padding.y, offset);
 
-        public string GetSpriteID(Texture2D texture) => GetSpriteID(texture, out _);
-        public string GetSpriteID(Texture2D texture, out string category) 
+        public string GetSpriteID(Texture2D texture, Vector2Int index) => GetSpriteID(texture, index, out _);
+        public virtual string GetSpriteID(Texture2D texture, Vector2Int index, out string category) 
         {
-            category = $"{texture.name}_{GetRow(texture)}";
-            return $"{category}_{GetColumn(texture)}";
+            category = $"{texture.name}_{index.y}";
+            return $"{category}_{index.x}";
+        }
+
+        public Vector2Int GetSpriteIndex(Texture2D texture, Sprite sprite)
+        {
+            Rect rect = sprite.rect;
+
+            return new Vector2Int(Mathf.RoundToInt((rect.x - Offset.x) / CellStep.x),
+                Mathf.RoundToInt((texture.height - rect.yMax - Offset.y) / CellStep.y));
+        }
+
+        public Rect GetSpriteRect(Texture2D texture, Vector2Int index)
+        {
+            return new Rect(Offset.x + index.x * CellStep.x,
+                texture.height - Offset.y - CellSize.y - index.y * CellStep.y, CellSize.x, CellSize.y);
+        }
+
+        public GUID GetSpriteGUID(Rect rect, SpriteRect[] existingRects)
+        {
+            foreach (var existing in existingRects)
+            {
+                if (existing.rect == rect)
+                    return existing.spriteID;
+            }
+
+            return GUID.Generate();
+        }
+
+        public void Validate(Texture2D texture)
+        {
+            if (texture == null)
+                throw new ArgumentNullException(nameof(texture));
+
+            if (CellSize.x <= 0 || CellSize.y <= 0)
+                throw new ArgumentException("Cell size must be greater than zero.");
+
+            if (Offset.x < 0 || Offset.y < 0)
+                throw new ArgumentException("Offset cannot be negative.");
+
+            if (Padding.x < 0 || Padding.y < 0)
+                throw new ArgumentException("Padding cannot be negative.");
+
+            if (Offset.x >= texture.width || Offset.y >= texture.height)
+                throw new ArgumentException("Offset is outside the texture bounds.");
+
+            if (texture.width - Offset.x < CellSize.x || texture.height - Offset.y < CellSize.y)
+                throw new ArgumentException("Texture does not contain a complete cell.");
+        }
+
+        public bool IsEmptyCell(Color32[] pixels, int textureWidth, Rect rect)
+        {
+            int xMin = (int)rect.x;
+            int yMin = (int)rect.y;
+            int xMax = xMin + (int)rect.width;
+            int yMax = yMin + (int)rect.height;
+
+            for (int y = yMin; y < yMax; y++)
+            {
+                for (int x = xMin; x < xMax; x++)
+                {
+                    int index = y * textureWidth + x;
+
+                    if (pixels[index].a > 0) return false;
+                }
+            }
+
+            return true;
+        }
+
+        public List<SpriteRect> GenerateSpriteRects(
+            Texture2D texture, SpriteRect[] existingRects, bool ignoreEmptyCells = true)
+        {
+            if (ignoreEmptyCells && !texture.isReadable)
+                throw new InvalidOperationException($"Texture is not readable: {texture.name}");
+
+            Validate(texture);
+
+            var result = new List<SpriteRect>();
+
+            int columns = GetColumn(texture);
+            int rows = GetRow(texture);
+
+            var pixels = ignoreEmptyCells ? texture.GetPixels32() : null;
+
+            for (int row = 0; row < rows; row++)
+            {
+                for (int column = 0; column < columns; column++)
+                {
+                    var index = new Vector2Int(column, row);
+                    var rect = GetSpriteRect(texture, index);
+
+                    if (ignoreEmptyCells && IsEmptyCell(pixels, texture.width, rect)) continue;
+
+                    result.Add(new SpriteRect
+                    {
+                        name = GetSpriteID(texture, index),
+                        rect = rect,
+                        spriteID = GetSpriteGUID(rect, existingRects)
+                    });
+                }
+            }
+
+            return result;
         }
     }
 }

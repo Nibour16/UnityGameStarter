@@ -2,6 +2,7 @@ using UnityEditor;
 
 namespace UnityGameStarter.EditorUtilities.Config 
 {
+    using UnityEngine;
     using UnityGameStarter.Config;
     using UnityGameStarter.EditorUtilities.AssetManagement;
 
@@ -9,23 +10,40 @@ namespace UnityGameStarter.EditorUtilities.Config
     {
         public static void EnsureBootstrapFolder(string customFolderPath = "")
         {
-            string folder =
-                $"{ConfigLibrary.BootstrapRootFolder}/{ConfigLibrary.BootstrapConfigFolder}";
+            if (!string.IsNullOrEmpty(customFolderPath)) 
+            {
+                AssetManagementLibrary.EnsureFolder(customFolderPath);
+                return;
+            }
+            
+            string folder = $"{ConfigLibrary.BootstrapRootFolder}/{ConfigLibrary.BootstrapConfigFolder}";
 
             if (!AssetDatabase.IsValidFolder(folder))
-            {
-                AssetManagementLibrary.EnsureFolder(ConfigLibrary.BootstrapRootFolder);
+                AssetManagementLibrary.EnsureFolder(folder);
+        }
 
-                AssetDatabase.CreateFolder(
-                    ConfigLibrary.BootstrapRootFolder, ConfigLibrary.BootstrapConfigFolder);
+        public static T BootstrapConfig<T>(string configName, System.Action<T> onSync,
+            string customFolderPath = "", bool overrideRoot = false) where T : ScriptableObject 
+        {
+            EnsureBootstrapFolder(customFolderPath);
+
+            string path = ConfigLibrary.GetBootstrapAssetPath(configName, customFolderPath, overrideRoot);
+            T config = AssetDatabase.LoadAssetAtPath<T>(path);
+
+            if (!config)
+            {
+                config = ScriptableObject.CreateInstance<T>();
+                onSync?.Invoke(config);
+                AssetDatabase.CreateAsset(config, path);
+            }
+            else
+            {
+                onSync?.Invoke(config);
+                EditorUtility.SetDirty(config);
             }
 
-            if (!string.IsNullOrEmpty(customFolderPath))
-            {
-                AssetManagementLibrary.EnsureFolder(
-                    $"{folder}/{customFolderPath}");
-            }
+            AssetDatabase.SaveAssets();
+            return config;
         }
     }
-
 }

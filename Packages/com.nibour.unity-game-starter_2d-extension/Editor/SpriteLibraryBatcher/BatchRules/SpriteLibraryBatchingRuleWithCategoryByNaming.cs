@@ -1,29 +1,47 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityGameStarter.EditorUtilities;
+//using UnityGameStarter.CommonData;
 
 namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
 {
+    //[CreateAssetMenu(fileName = "SpriteLibraryWithCategoriesByNaming", 
+        //menuName = SOMenuPathData.editor + "/Sprite Library Batch Rule/Sprite Library With Categories By Naming")]
     public class SpriteLibraryBatchingRuleWithCategoryByNaming : SpriteLibraryBatchRule
     {
-        [SerializeField] private SpriteBatchRule batchingRule;
+        private SpriteBatchRule _batchingRule;
 
         protected internal override void DrawSettings()
         {
-            batchingRule = (SpriteBatchRule)EditorWindowLibrary.DrawField(
-                "Sprite Batching Rule", batchingRule, typeof(SpriteBatchRule));
+            if (!_batchingRule)
+            {
+                _batchingRule = SpriteBatchRuleOffer.Rule;
+
+                if (!_batchingRule) return;
+            }
+
+            _batchingRule = (SpriteBatchRule)EditorWindowLibrary.DrawField(
+                "Sprite Batching Rule", _batchingRule, typeof(SpriteBatchRule));
         }
 
         protected override Dictionary<string, Dictionary<string, Sprite>> GetCategories(
             Texture2D texture, HashSet<Sprite> sprites)
         {
+            if (!_batchingRule) 
+            {
+                _batchingRule = SpriteBatchRuleOffer.Rule;
+
+                if (!_batchingRule) return null;
+            }
+
             Dictionary<string, Dictionary<string, Sprite>> categories = new();
 
             foreach (Sprite sprite in sprites)
             {
                 if (sprite == null) continue;
 
-                string label = batchingRule.GetSpriteID(texture, out string category);
+                string label = _batchingRule.GetSpriteID(
+                    texture, _batchingRule.GetSpriteIndex(texture, sprite), out string category);
 
                 if (string.IsNullOrEmpty(category)) continue;
 

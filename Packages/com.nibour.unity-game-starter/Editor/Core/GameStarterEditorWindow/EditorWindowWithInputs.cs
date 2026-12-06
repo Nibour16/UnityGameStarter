@@ -146,7 +146,9 @@ namespace UnityGameStarter.EditorUtilities
         {
             results.Clear();
 
-            var settings = GetSettings<TSettings>(content);
+            var settings = GetSettings<TSettings>(content) 
+                ?? throw new NullReferenceException($"{name}: settings is undefined");
+
             TBatcher batcher = Activator.CreateInstance(typeof(TBatcher), settings) as TBatcher;
 
             foreach (TItem item in items)

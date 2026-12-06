@@ -5,24 +5,26 @@ namespace UnityGameStarter.Config
         public const string BootstrapConfigFolder = "BootstrapConfigs";
         public const string BootstrapRootFolder = "Assets/GameStarterTemplates/Resources";
 
-        public static string GetBootstrapAssetPath(string configName, string customFolderPath = "")
+        public static string GetBootstrapAssetPath(
+            string configName, string customFolderPath = "", bool overrideRoot = false)
         {
-            string folder = $"{BootstrapRootFolder}/{BootstrapConfigFolder}";
-
-            if (!string.IsNullOrEmpty(customFolderPath))
-                folder += "/" + customFolderPath;
-
-            return $"{folder}/{configName}.asset";
+            string defaultFolder = $"{BootstrapRootFolder}/{BootstrapConfigFolder}";
+            return GetBootstrapPath(defaultFolder, customFolderPath, $"{configName}.asset", overrideRoot);
         }
 
-        public static string GetBootstrapResourcePath(string configName, string customFolderPath = "")
+        public static string GetBootstrapResourcePath(
+            string configName, string customFolderPath = "", bool overrideRoot = false)
         {
-            string folder = BootstrapConfigFolder;
+            return GetBootstrapPath(BootstrapConfigFolder, customFolderPath, configName, overrideRoot);
+        }
 
-            if (!string.IsNullOrEmpty(customFolderPath))
-                folder += "/" + customFolderPath;
+        private static string GetBootstrapPath(
+            string rootFolder, string customFolderPath, string fileName, bool overrideRoot = false)
+        {
+            string folder = overrideRoot? customFolderPath : string.IsNullOrEmpty(customFolderPath)
+                ? rootFolder : $"{rootFolder}/{customFolderPath}";
 
-            return $"{folder}/{configName}";
+            return $"{folder}/{fileName}";
         }
     }
 }

@@ -19,8 +19,7 @@ namespace UnityGameStarter.EditorUtilities.Installation
             (projectSettingsSource, projectSettingsPackage)
         };
 
-        private const string developmentMarker = ".unity-game-starter-dev";
-        private const string packageName = "com.nibour.unity-game-starter";
+        private const string _packageName = "com.nibour.unity-game-starter";
 
         internal const string starterTemplatesSource = "Assets/GameStarterTemplates";
         internal const string starterTemplatesPackage = "Templates~";
@@ -29,24 +28,13 @@ namespace UnityGameStarter.EditorUtilities.Installation
 
         static PackageSynchronizer()
         {
-            if (!IsDevelopmentProject(out string projectPath)) return;
+            if (!DevelopmentMarker.IsDevelopmentProject(typeof(PackageSynchronizer),
+                _packageName, out string projectPath)) return;
             
             InitializeWatchers(projectPath);
 
             EditorApplication.update += OnEditorUpdate;
             EditorApplication.delayCall += Sync;
-        }
-
-        private static bool IsDevelopmentProject(out string projectPath)
-        {
-            projectPath = Directory.GetParent(Application.dataPath).FullName;
-
-            if (!File.Exists(Path.Combine(projectPath, developmentMarker))) return false;
-
-            var info = UnityEditor.PackageManager.PackageInfo.FindForAssembly(
-                typeof(PackageSynchronizer).Assembly);
-
-            return info != null && info.name == packageName;
         }
 
         private static void InitializeWatchers(string projectPath)
@@ -93,7 +81,8 @@ namespace UnityGameStarter.EditorUtilities.Installation
         {
             if (_isSync) return;
 
-            if (!IsDevelopmentProject(out string projectPath)) return;
+            if (!DevelopmentMarker.IsDevelopmentProject(typeof(PackageSynchronizer),
+                _packageName, out string projectPath)) return;
 
             _isSync = true;
 

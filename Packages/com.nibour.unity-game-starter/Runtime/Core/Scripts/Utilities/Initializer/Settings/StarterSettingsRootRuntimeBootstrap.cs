@@ -19,7 +19,7 @@ namespace UnityGameStarter.StarterSettings.Runtime
         private static StarterSettingsRoot GetRoot() 
         {
             var config = Resources.Load<StarterSettingsRootConfig>(
-                            ConfigLibrary.GetBootstrapResourcePath("StarterSettingsRootConfig"));
+                ConfigLibrary.GetBootstrapResourcePath("StarterSettingsRootConfig"));
 
             if (!config) 
             {
