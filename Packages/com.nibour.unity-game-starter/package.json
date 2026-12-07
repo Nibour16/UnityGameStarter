@@ -24,5 +24,6 @@
     "email": "ruobinh3@hotmail.com"
   },
   "licensesUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
-  "documentationUrl": "https://github.com/Nibour16/UnityGameStarter/blob/main/README.md"
+  "documentationUrl": "https://github.com/Nibour16/UnityGameStarter/blob/main/README.md",
+  "unityRelease": "0f1"
 }

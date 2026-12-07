@@ -14,5 +14,6 @@
   },
   "documentationUrl": "https://github.com/Nibour16/UnityGameStarter/blob/main/README.md",
   "licensesUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
-  "hideInEditor": false
+  "hideInEditor": false,
+  "unityRelease": "0f1"
 }
