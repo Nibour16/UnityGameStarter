@@ -40,8 +40,6 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteSlicing
         [MenuItem("Tools/Unity Game Starter/Sprite Slice Batcher")]
         public static void OpenWindow()
         {
-            if (!SpriteBatchRuleOffer.RuleValid) return;
-
             ShowWindow<SpriteSliceBatcherWindows>();
         }
 

@@ -1,12 +1,13 @@
+using System;
 using UnityEditor;
-using UnityGameStarter.EditorUtilities;
-using UnityGameStarter.EditorUtilities.AssetManagement;
+using UnityGameStarter.EditorUtilities.ProjectSettings;
 
 namespace UnityGameStarter.TwoDExtension.EditorUtilities
 {
-    public static class SpriteBatchRuleOffer
+    public class SpriteBatchRuleOffer : IProjectSettingsProvider
     {
         private static SpriteBatchRule _rule;
+        private static SpriteBatchRuleOffer _instance;
 
         public static SpriteBatchRule Rule 
         {
@@ -14,23 +15,25 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             {
                 if (_rule) return _rule;
 
-                return _rule = AssetManagementLibrary.FindAnyAssetByType<SpriteBatchRule>();
-            }
+                _rule = ProjectSettingReference.Get<SpriteBatchRule>(SpriteBatchRule.key);
 
-            internal set => _rule = value;
+                if (!_rule)
+                    throw new ArgumentNullException("Rule is not defined");
+
+                return _rule;
+            }
         }
 
-        public static bool RuleValid
+        public Type SettingsType => typeof(SpriteBatchRule);
+        public string Path => "";
+        public string Label => "Sprite Batch Rule";
+        public string Key => SpriteBatchRule.key;
+
+        [InitializeOnLoadMethod]
+        private static void Register()
         {
-            get
-            {
-                if (Rule) return true;
-
-                EditorUtility.DisplayDialog("Error", "The sprite batch rule is not defined.", "OK");
-                EditorWindowWithInputs.ShowWindow<SpriteBatchRuleWindow>();
-
-                return false;
-            }
+            _instance ??= new SpriteBatchRuleOffer();
+            ProjectSettingsRegister.Register(_instance);
         }
     }
 }

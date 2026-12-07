@@ -4,17 +4,20 @@ using UnityGameStarter.StarterSettings;
 
 namespace UnityGameStarter.EditorUtilities.StarterSettings
 {
-    #if UNITY_EDITOR
-    public static class StarterSettingsRootEditor
+    class StarterSettingsRootEditor : IProjectSettingsProvider
     {
-        private const string Key = "UnityGameStarter.SettingsRoot";
+        private static StarterSettingsRootEditor _instance;
 
-        [SettingsProvider]
-        public static SettingsProvider Create()
+        public System.Type SettingsType => typeof(StarterSettingsRoot);
+        public string Path => "";
+        public string Label => "Settings Root";
+        public string Key => StarterSettingsRoot.key;
+
+        [InitializeOnLoadMethod]
+        private static void Register()
         {
-            return ProjectSettingReferenceEditor<StarterSettingsRoot>.Create(
-                "Project/Unity Game Starter", "Settings Root", Key);
+            _instance ??= new StarterSettingsRootEditor();
+            ProjectSettingsRegister.Register(_instance);
         }
     }
-    #endif
 }

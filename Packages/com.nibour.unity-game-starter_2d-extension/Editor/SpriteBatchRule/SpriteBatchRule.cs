@@ -12,6 +12,9 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         [SerializeField] private Vector2Int cellSize = new (32, 32);
         [SerializeField] private Vector2Int offset;
         [SerializeField] private Vector2Int padding;
+        [SerializeField] private bool xAsFirstIndex = false;
+
+        public const string key = "UnityGameStarter.SpriteBatchRule";
 
         public Vector2Int CellSize => cellSize;
         public Vector2Int Offset => offset;
@@ -22,10 +25,13 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         public int GetRow(Texture2D texture) => texture.GetRow(cellSize.y, padding.y, offset);
 
         public string GetSpriteID(Texture2D texture, Vector2Int index) => GetSpriteID(texture, index, out _);
-        public virtual string GetSpriteID(Texture2D texture, Vector2Int index, out string category) 
+        public string GetSpriteID(Texture2D texture, Vector2Int index, out string category) 
         {
-            category = $"{texture.name}_{index.y}";
-            return $"{category}_{index.x}";
+            int categoryIndex = xAsFirstIndex ? index.x : index.y;
+            int endIndex = xAsFirstIndex ? index.y : index.x;
+
+            category = $"{texture.name}_{categoryIndex}";
+            return $"{category}_{endIndex}";
         }
 
         public Vector2Int GetSpriteIndex(Texture2D texture, Sprite sprite)

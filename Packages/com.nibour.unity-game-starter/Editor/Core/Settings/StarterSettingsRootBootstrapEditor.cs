@@ -5,12 +5,15 @@ namespace UnityGameStarter.EditorUtilities.StarterSettings
 {
     #if UNITY_EDITOR
     [InitializeOnLoad]
-    static class StarterSettingsRootEditorBootstrap
+    static class StarterSettingsRootBootstrapEditor
     {
-        static StarterSettingsRootEditorBootstrap()
+        static StarterSettingsRootBootstrapEditor()
         {
             EditorApplication.playModeStateChanged += OnPlayModeChanged;
         }
+
+        [GameStarterBuild(GameStarterBuildPhase.Prebake, -500)]
+        private static void BakeStarterSettingsForBuild() => BakeStarterSettings();
 
         private static void OnPlayModeChanged(PlayModeStateChange state)
         {
@@ -19,9 +22,6 @@ namespace UnityGameStarter.EditorUtilities.StarterSettings
         }
 
         private static void BakeStarterSettings() => StarterSettingsRootConfigGenerator.Sync();
-
-        [GameStarterBuild(GameStarterBuildPhase.Prebake, -500)]
-        private static void BakeStarterSettingsForBuild() => StarterSettingsRootConfigGenerator.Sync();
     }
     #endif
 }

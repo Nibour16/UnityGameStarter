@@ -36,6 +36,13 @@ namespace UnityGameStarter.EditorUtilities.AssetManagement
             _ => throw new ArgumentOutOfRangeException("A filter type is not defined")
         };
 
+        public static string GetAssetPath(this UnityEngine.Object asset)
+        {
+            if (asset == null || !EditorUtility.IsPersistent(asset)) return null;
+
+            return AssetDatabase.GetAssetPath(asset);
+        }
+
         public static T[] FindAssetsByType<T>(
             FilterType type = FilterType.All, params string[] searchInFolders) where T : UnityEngine.Object
         {

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityGameStarter.CommonData;
@@ -10,6 +11,7 @@ namespace UnityGameStarter.StarterSettings
     {
         [SerializeField] private List<ScriptableObject> settings = new();
 
+        public const string key = "UnityGameStarter.SettingsRoot";
         public IReadOnlyList<ScriptableObject> Settings => settings;
     }
 }

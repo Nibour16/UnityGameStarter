@@ -18,6 +18,8 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteSlicing
 
             var rule = settings.rule;
 
+            if (!rule) return;
+
             rule.Validate(texture);
 
             var factory = new SpriteDataProviderFactories();

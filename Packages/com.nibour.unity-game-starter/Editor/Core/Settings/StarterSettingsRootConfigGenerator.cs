@@ -8,7 +8,7 @@ namespace UnityGameStarter.EditorUtilities.StarterSettings
     {
         public static void Sync()
         {
-            var root = ProjectSettingReference<StarterSettingsRoot>.Get("UnityGameStarter.SettingsRoot");
+            var root = ProjectSettingReference.Get<StarterSettingsRoot>(StarterSettingsRoot.key);
 
             if (!root) return;
             
