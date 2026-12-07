@@ -6,6 +6,9 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
 {
     public abstract class SpriteLibraryBatchRule : ScriptableObject
     {
+        [SerializeField] private string libraryNamePrefix;
+        [SerializeField] private string libraryNameSuffix;
+
         internal bool Validate(Texture2D[] textures, out string error)
         {
             error = null;
@@ -49,12 +52,26 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
 
                 results.Add(new SpriteLibraryCreationData
                 {
-                    libraryName = texture.name,
+                    libraryName = DefineLibraryName(texture),
                     categories = categories
                 });
             }
 
             return results.ToArray();
+        }
+
+        private string DefineLibraryName(Texture2D texture) 
+        {
+            string prefix = "";
+            string suffix = "";
+
+            if (libraryNamePrefix != null)
+                prefix = libraryNamePrefix + "_";
+
+            if (libraryNameSuffix != null)
+                suffix = "_" + libraryNameSuffix;
+
+            return prefix + texture.name + suffix;
         }
 
         protected internal virtual void DrawSettings() { }

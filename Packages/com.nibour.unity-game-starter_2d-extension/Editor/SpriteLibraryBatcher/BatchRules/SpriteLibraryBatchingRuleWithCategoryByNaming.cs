@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityGameStarter.EditorUtilities;
-//using UnityGameStarter.CommonData;
+using UnityGameStarter.CommonData;
 
 namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
 {
-    //[CreateAssetMenu(fileName = "SpriteLibraryWithCategoriesByNaming", 
-        //menuName = SOMenuPathData.editor + "/Sprite Library Batch Rule/Sprite Library With Categories By Naming")]
+    [CreateAssetMenu(fileName = "SpriteLibraryWithCategoriesByNaming", 
+        menuName = SOMenuPathData.editor + "/Sprite Library Batch Rule/Sprite Library With Categories By Naming")]
     public class SpriteLibraryBatchingRuleWithCategoryByNaming : SpriteLibraryBatchRule
     {
         private SpriteBatchRule _batchingRule;

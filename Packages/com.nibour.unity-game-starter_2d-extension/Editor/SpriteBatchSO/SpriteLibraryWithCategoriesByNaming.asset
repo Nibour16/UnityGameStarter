@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55be5294b104f3740baa41ba72ffdb44, type: 3}
   m_Name: SpriteLibraryWithCategoriesByNaming
   m_EditorClassIdentifier: UnityGameStarter.2DExtension.Editor::UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries.SpriteLibraryBatchingRuleWithCategoryByNaming
+  libraryNamePrefix: 
+  libraryNameSuffix: Library
