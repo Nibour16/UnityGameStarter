@@ -12,7 +12,9 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         [SerializeField] private Vector2Int cellSize = new (32, 32);
         [SerializeField] private Vector2Int offset;
         [SerializeField] private Vector2Int padding;
-        [SerializeField] private bool xAsFirstIndex = false;
+
+        [SerializeField] private string prefix;
+        [SerializeField] private bool xAsCategory= false;
 
         public const string key = "UnityGameStarter.SpriteBatchRule";
 
@@ -24,13 +26,12 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         public int GetColumn(Texture2D texture) => texture.GetColumn(cellSize.x, padding.x, offset);
         public int GetRow(Texture2D texture) => texture.GetRow(cellSize.y, padding.y, offset);
 
+        #region ID
         public string GetSpriteIDTag(Vector2Int id) => GetSpriteIDTag(id, out _);
         public string GetSpriteIDTag(Vector2Int id, out string category) 
         {
-            Vector2Int orderedIndex = GetOrderedID(id.x, id.y);
-
-            category = orderedIndex.x.ToString();
-            return $"({category}, {orderedIndex.y})";
+            category = prefix != null? $"{prefix}_{id.x}" : id.x.ToString();
+            return $"({category}, {id.y})";
         }
 
         public Vector2Int GetSpriteID(Texture2D texture, Sprite sprite)
@@ -40,26 +41,16 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             int column = Mathf.RoundToInt((rect.x - Offset.x) / CellStep.x);
             int row = Mathf.RoundToInt((texture.height - rect.yMax - Offset.y) / CellStep.y);
 
-            return GetOrderedID(column, row);
+            return GetOrderedSpriteID(column, row);
         }
 
-        public Rect GetSpriteRect(Texture2D texture, Vector2Int id)
-        {
-            return new Rect(Offset.x + id.x * CellStep.x,
-                texture.height - Offset.y - CellSize.y - id.y * CellStep.y, CellSize.x, CellSize.y);
-        }
+        private Vector2Int GetOrderedSpriteID(int column, int row)
+            => xAsCategory ? new Vector2Int(column, row) : new Vector2Int(row, column);
 
-        public GUID GetSpriteGUID(Rect rect, SpriteRect[] existingRects)
-        {
-            foreach (var existing in existingRects)
-            {
-                if (existing.rect == rect)
-                    return existing.spriteID;
-            }
+        private Vector2Int GetOrderedSpriteID(Vector2Int id) => GetOrderedSpriteID(id.x, id.y);
+        #endregion
 
-            return GUID.Generate();
-        }
-
+        #region Validation
         public void Validate(Texture2D texture)
         {
             if (texture == null)
@@ -100,8 +91,10 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 
             return true;
         }
+        #endregion
 
-        public List<SpriteRect> GenerateSpriteRects(
+        #region Generation
+        internal List<SpriteRect> GenerateSpriteRects(
             Texture2D texture, SpriteRect[] existingRects, bool ignoreEmptyCells = true)
         {
             if (ignoreEmptyCells && !texture.isReadable)
@@ -127,7 +120,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 
                     result.Add(new SpriteRect
                     {
-                        name = GetSpriteIDTag(id),
+                        name = GetSpriteIDTag(GetOrderedSpriteID(id)),
                         rect = rect,
                         spriteID = GetSpriteGUID(rect, existingRects)
                     });
@@ -137,7 +130,22 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             return result;
         }
 
-        private Vector2Int GetOrderedID(int column, int row)
-            => xAsFirstIndex ? new Vector2Int(column, row) : new Vector2Int(row, column);
+        private Rect GetSpriteRect(Texture2D texture, Vector2Int id)
+        {
+            return new Rect(Offset.x + id.x * CellStep.x,
+                texture.height - Offset.y - CellSize.y - id.y * CellStep.y, CellSize.x, CellSize.y);
+        }
+
+        private GUID GetSpriteGUID(Rect rect, SpriteRect[] existingRects)
+        {
+            foreach (var existing in existingRects)
+            {
+                if (existing.rect == rect)
+                    return existing.spriteID;
+            }
+
+            return GUID.Generate();
+        }
+        #endregion
     }
 }
