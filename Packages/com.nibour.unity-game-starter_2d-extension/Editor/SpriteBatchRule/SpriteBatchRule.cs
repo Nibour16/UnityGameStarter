@@ -30,8 +30,10 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         public string GetSpriteIDTag(Vector2Int id) => GetSpriteIDTag(id, out _);
         public string GetSpriteIDTag(Vector2Int id, out string category) 
         {
-            category = prefix != null? $"{prefix}_{id.x}" : id.x.ToString();
-            return $"({category}, {id.y})";
+            var orderedID = GetOrderedSpriteID(id);
+
+            category = !string.IsNullOrEmpty(prefix)? $"{prefix}_{orderedID.x}" : orderedID.x.ToString();
+            return $"({category}, {orderedID.y})";
         }
 
         public Vector2Int GetSpriteID(Texture2D texture, Sprite sprite)
@@ -41,13 +43,11 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             int column = Mathf.RoundToInt((rect.x - Offset.x) / CellStep.x);
             int row = Mathf.RoundToInt((texture.height - rect.yMax - Offset.y) / CellStep.y);
 
-            return GetOrderedSpriteID(column, row);
+            return new Vector2Int(column, row);
         }
 
-        private Vector2Int GetOrderedSpriteID(int column, int row)
-            => xAsCategory ? new Vector2Int(column, row) : new Vector2Int(row, column);
-
-        private Vector2Int GetOrderedSpriteID(Vector2Int id) => GetOrderedSpriteID(id.x, id.y);
+        private Vector2Int GetOrderedSpriteID(Vector2Int id)
+            => xAsCategory ? new Vector2Int(id.x, id.y) : new Vector2Int(id.y, id.x);
         #endregion
 
         #region Validation
@@ -120,7 +120,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 
                     result.Add(new SpriteRect
                     {
-                        name = GetSpriteIDTag(GetOrderedSpriteID(id)),
+                        name = GetSpriteIDTag(id),
                         rect = rect,
                         spriteID = GetSpriteGUID(rect, existingRects)
                     });

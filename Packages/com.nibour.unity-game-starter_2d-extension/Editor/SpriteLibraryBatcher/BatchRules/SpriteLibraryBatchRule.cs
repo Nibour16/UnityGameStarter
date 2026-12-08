@@ -65,10 +65,10 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
             string prefix = "";
             string suffix = "";
 
-            if (libraryNamePrefix != null)
+            if (!string.IsNullOrEmpty(libraryNamePrefix))
                 prefix = libraryNamePrefix + "_";
 
-            if (libraryNameSuffix != null)
+            if (!string.IsNullOrEmpty(libraryNameSuffix))
                 suffix = "_" + libraryNameSuffix;
 
             return prefix + texture.name + suffix;
