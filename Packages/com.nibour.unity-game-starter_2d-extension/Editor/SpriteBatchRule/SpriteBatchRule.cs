@@ -27,19 +27,20 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         public string GetSpriteID(Texture2D texture, Vector2Int index) => GetSpriteID(texture, index, out _);
         public string GetSpriteID(Texture2D texture, Vector2Int index, out string category) 
         {
-            int categoryIndex = xAsFirstIndex ? index.x : index.y;
-            int endIndex = xAsFirstIndex ? index.y : index.x;
+            Vector2Int orderedIndex = GetOrderedIndex(index.x, index.y);
 
-            category = $"{texture.name}_{categoryIndex}";
-            return $"{category}_{endIndex}";
+            category = $"{texture.name}_{orderedIndex.x}";
+            return $"{category}_{orderedIndex.y}";
         }
 
         public Vector2Int GetSpriteIndex(Texture2D texture, Sprite sprite)
         {
             Rect rect = sprite.rect;
 
-            return new Vector2Int(Mathf.RoundToInt((rect.x - Offset.x) / CellStep.x),
-                Mathf.RoundToInt((texture.height - rect.yMax - Offset.y) / CellStep.y));
+            int column = Mathf.RoundToInt((rect.x - Offset.x) / CellStep.x);
+            int row = Mathf.RoundToInt((texture.height - rect.yMax - Offset.y) / CellStep.y);
+
+            return GetOrderedIndex(column, row);
         }
 
         public Rect GetSpriteRect(Texture2D texture, Vector2Int index)
@@ -135,5 +136,8 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 
             return result;
         }
+
+        private Vector2Int GetOrderedIndex(int column, int row)
+            => xAsFirstIndex ? new Vector2Int(column, row) : new Vector2Int(row, column);
     }
 }
