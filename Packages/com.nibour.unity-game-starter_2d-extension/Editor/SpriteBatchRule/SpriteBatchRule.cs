@@ -24,29 +24,29 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
         public int GetColumn(Texture2D texture) => texture.GetColumn(cellSize.x, padding.x, offset);
         public int GetRow(Texture2D texture) => texture.GetRow(cellSize.y, padding.y, offset);
 
-        public string GetSpriteID(Texture2D texture, Vector2Int index) => GetSpriteID(texture, index, out _);
-        public string GetSpriteID(Texture2D texture, Vector2Int index, out string category) 
+        public string GetSpriteIDTag(Vector2Int id) => GetSpriteIDTag(id, out _);
+        public string GetSpriteIDTag(Vector2Int id, out string category) 
         {
-            Vector2Int orderedIndex = GetOrderedIndex(index.x, index.y);
+            Vector2Int orderedIndex = GetOrderedID(id.x, id.y);
 
-            category = $"{texture.name}_{orderedIndex.x}";
-            return $"{category}_{orderedIndex.y}";
+            category = orderedIndex.x.ToString();
+            return $"({category}, {orderedIndex.y})";
         }
 
-        public Vector2Int GetSpriteIndex(Texture2D texture, Sprite sprite)
+        public Vector2Int GetSpriteID(Texture2D texture, Sprite sprite)
         {
             Rect rect = sprite.rect;
 
             int column = Mathf.RoundToInt((rect.x - Offset.x) / CellStep.x);
             int row = Mathf.RoundToInt((texture.height - rect.yMax - Offset.y) / CellStep.y);
 
-            return GetOrderedIndex(column, row);
+            return GetOrderedID(column, row);
         }
 
-        public Rect GetSpriteRect(Texture2D texture, Vector2Int index)
+        public Rect GetSpriteRect(Texture2D texture, Vector2Int id)
         {
-            return new Rect(Offset.x + index.x * CellStep.x,
-                texture.height - Offset.y - CellSize.y - index.y * CellStep.y, CellSize.x, CellSize.y);
+            return new Rect(Offset.x + id.x * CellStep.x,
+                texture.height - Offset.y - CellSize.y - id.y * CellStep.y, CellSize.x, CellSize.y);
         }
 
         public GUID GetSpriteGUID(Rect rect, SpriteRect[] existingRects)
@@ -120,14 +120,14 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             {
                 for (int column = 0; column < columns; column++)
                 {
-                    var index = new Vector2Int(column, row);
-                    var rect = GetSpriteRect(texture, index);
+                    var id = new Vector2Int(column, row);
+                    var rect = GetSpriteRect(texture, id);
 
                     if (ignoreEmptyCells && IsEmptyCell(pixels, texture.width, rect)) continue;
 
                     result.Add(new SpriteRect
                     {
-                        name = GetSpriteID(texture, index),
+                        name = GetSpriteIDTag(id),
                         rect = rect,
                         spriteID = GetSpriteGUID(rect, existingRects)
                     });
@@ -137,7 +137,7 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
             return result;
         }
 
-        private Vector2Int GetOrderedIndex(int column, int row)
+        private Vector2Int GetOrderedID(int column, int row)
             => xAsFirstIndex ? new Vector2Int(column, row) : new Vector2Int(row, column);
     }
 }

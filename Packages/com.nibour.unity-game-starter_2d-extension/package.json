@@ -1,7 +1,7 @@
 {
   "name": "com.nibour.unity-game-starter_2d-extension",
   "displayName": "Unity Game Starter 2D Extension",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "unity": "6000.5",
   "description": "Extension of Unity Game Starter for 2D game development",
   "dependencies": {

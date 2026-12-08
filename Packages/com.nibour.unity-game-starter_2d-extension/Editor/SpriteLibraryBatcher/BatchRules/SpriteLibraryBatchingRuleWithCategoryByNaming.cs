@@ -26,8 +26,8 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
             {
                 if (sprite == null) continue;
 
-                string label = _batchingRule.GetSpriteID(
-                    texture, _batchingRule.GetSpriteIndex(texture, sprite), out string category);
+                string label = _batchingRule.GetSpriteIDTag(
+                    _batchingRule.GetSpriteID(texture, sprite), out string category);
 
                 if (string.IsNullOrEmpty(category)) continue;
 
