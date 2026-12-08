@@ -39,8 +39,7 @@ namespace UnityGameStarter.EditorUtilities.ProjectSettings
 
         public static void Create(IProjectSettingsProvider settings) 
         {
-            ProjectSettingReference.Draw(settings.SettingsType,
-                $"Project/{_header}/{settings.Path}", settings.Label, settings.Key);
+            ProjectSettingReference.Draw(settings.SettingsType, settings.Label, settings.Key);
         }
     }
 }
