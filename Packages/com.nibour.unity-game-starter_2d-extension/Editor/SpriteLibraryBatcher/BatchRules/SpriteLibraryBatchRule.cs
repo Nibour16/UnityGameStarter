@@ -74,8 +74,6 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
             return prefix + texture.name + suffix;
         }
 
-        protected internal virtual void DrawSettings() { }
-
         protected abstract Dictionary<string, Dictionary<string, Sprite>> GetCategories(
             Texture2D texture, HashSet<Sprite> sprites);
     }

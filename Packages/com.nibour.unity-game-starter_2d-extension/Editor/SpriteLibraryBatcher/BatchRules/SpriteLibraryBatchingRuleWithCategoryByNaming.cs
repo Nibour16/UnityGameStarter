@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityGameStarter.EditorUtilities;
 using UnityGameStarter.CommonData;
 
 namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
@@ -10,19 +9,6 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
     public class SpriteLibraryBatchingRuleWithCategoryByNaming : SpriteLibraryBatchRule
     {
         private SpriteBatchRule _batchingRule;
-
-        protected internal override void DrawSettings()
-        {
-            if (!_batchingRule)
-            {
-                _batchingRule = SpriteBatchRuleOffer.Rule;
-
-                if (!_batchingRule) return;
-            }
-
-            _batchingRule = (SpriteBatchRule)EditorWindowLibrary.DrawField(
-                "Sprite Batching Rule", _batchingRule, typeof(SpriteBatchRule));
-        }
 
         protected override Dictionary<string, Dictionary<string, Sprite>> GetCategories(
             Texture2D texture, HashSet<Sprite> sprites)

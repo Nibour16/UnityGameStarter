@@ -37,12 +37,6 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities.SpriteLibraries
 
         protected override void OnDrawContent()
         {
-            if (Content[_categoryRule].value is SpriteLibraryBatchRule rule)
-            {
-                rule.DrawSettings();
-                GUILayout.Space(VerticalSpace);
-            }
-
             EditorWindowLibrary.DrawList<Texture2D, TextureImporter>(_textures, _drawArea, "Texture");
             GUILayout.Space(VerticalSpace);
 

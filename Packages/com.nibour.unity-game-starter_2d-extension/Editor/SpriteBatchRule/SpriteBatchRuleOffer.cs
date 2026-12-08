@@ -6,21 +6,18 @@ namespace UnityGameStarter.TwoDExtension.EditorUtilities
 {
     public class SpriteBatchRuleOffer : IProjectSettingsProvider
     {
-        private static SpriteBatchRule _rule;
         private static SpriteBatchRuleOffer _instance;
 
         public static SpriteBatchRule Rule 
         {
             get 
             {
-                if (_rule) return _rule;
+                var rule = ProjectSettingReference.Get<SpriteBatchRule>(SpriteBatchRule.key);
 
-                _rule = ProjectSettingReference.Get<SpriteBatchRule>(SpriteBatchRule.key);
-
-                if (!_rule)
+                if (!rule)
                     throw new ArgumentNullException("Rule is not defined");
 
-                return _rule;
+                return rule;
             }
         }
 
