@@ -24,7 +24,7 @@ public class Player2D_GridBased : BasePlayerMovement, IGridSnappable
     protected override Vector2 MoveInput => _inputManager.Move;
     protected override bool PauseInput => _inputManager.Pause;
 
-    public override Vector2 MoveDirection2D => _movement.GetDirection(MoveInput);
+    public override Vector2 MoveDirection2D => _movement.FaceDirectionVector;
 
     private void OnEnable() 
     {
@@ -57,7 +57,7 @@ public class Player2D_GridBased : BasePlayerMovement, IGridSnappable
     {
         if (_movement == null || !_movement.IsValidGrid()) return;
 
-        _movement.Move(MoveInput, moveSpeed * Time.deltaTime, IsPaused, releaseCurrentCellOnMovingStart);
+        _movement.Move(MoveInput, moveSpeed, Time.deltaTime, IsPaused, releaseCurrentCellOnMovingStart);
     }
 
     public void OnSnapped(string snappedLayer, Vector3Int gridID, Vector3Int coord)
