@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityGameStarter.CommonData;
 using UnityGameStarter.Gameplay.GridSystem;
 
 namespace UnityGameStarter.Gameplay.CharacterMovement 
@@ -9,26 +10,68 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
     /// </summary>
     public class GridBasedMovement
     {
+        private readonly GameObject _owner;
+
+        #region Grid
         private SnappableGridManager _gridManager;
 
-        private readonly GameObject _owner;
         private string _currentLayer = "Default";
         private string[] _blockLayers = { "Wall" };
         
         private Vector3Int _currentGridID = Vector3Int.zero;
         private Vector3Int _currentCoord = Vector3Int.zero;
+        #endregion
 
+        #region Movement
+        private Vector2 _direction = Vector2.zero;
+        private Vector2 _velocity = Vector2.zero;
         private bool _isMoving = false;
         private Vector2 _movingTarget = Vector2.zero;
         private bool _initiallySnapped = false;
+        #endregion
 
-        public SnappableGridManager GridManager => _gridManager;
-
+        #region Transform
         public string CurrentLayer => _currentLayer;
         public Vector3Int CurrentGridID => _currentGridID;
         public Vector3Int CurrentCoord => _currentCoord;
+        #endregion
+
+        #region Movement Properties
+        public Vector2 Velocity
+        {
+            get
+            {
+                if (_isMoving) return _velocity;
+
+                return Vector2.zero;
+            }
+            private set => _velocity = value;
+        }
+
+        public Direction2D FaceDirection 
+        {
+            get => FaceDirectionVector.VectorToEnum2D();
+            private set => FaceDirectionVector = value.EnumToVector2D();
+        }
+
+        public Vector2 FaceDirectionVector
+        {
+            get
+            {
+                var direction = GetDirectionByInput(Velocity);
+                
+                if (direction != Vector2.zero)
+                    _direction = direction;
+
+                return _direction;
+            }
+            private set => _direction = value;
+        }
+        #endregion
 
         #region Grid Properties
+        public SnappableGridManager GridManager => _gridManager;
+
         public GridSystem.Grid CurrentGrid 
         {
             get 
@@ -66,9 +109,11 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
         }
         #endregion
 
-        public GridBasedMovement(GameObject owner, SnappableGridManager manager, string[] blockLayers) 
+        public GridBasedMovement(GameObject owner, SnappableGridManager manager, 
+            string[] blockLayers, Direction2D initialFaceDirection = Direction2D.Down) 
         {
             _owner = owner;
+            FaceDirection = initialFaceDirection;
 
             SetToGrid(manager, blockLayers);
         }
@@ -79,14 +124,23 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
             _blockLayers = blockLayers ?? System.Array.Empty<string>();
         }
 
+        [System.Obsolete("Move with parameter maxDistanceDelta is obselete, " +
+            "please separate the delta time and the speed as two parameters")]
         public void Move(Vector2 input, float maxDistanceDelta, bool isPaused = false,
+            bool releaseCurrentCellOnMovingStart = false)
+        {
+            Move(input, maxDistanceDelta / Time.deltaTime, Time.deltaTime, 
+                isPaused, releaseCurrentCellOnMovingStart);
+        }
+
+        public void Move(Vector2 input, float speed, float deltaTime, bool isPaused = false,
             bool releaseCurrentCellOnMovingStart = false)
         {
             if (!IsValidGrid() || !_initiallySnapped) return;
 
             if (!_isMoving)
             {
-                var direction = GetDirection(input);
+                var direction = GetDirectionByInput(input);
 
                 if (direction == Vector2.zero) return;
 
@@ -107,8 +161,12 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
 
             if (isPaused) return;
 
+            Vector2 previousPosition = _owner.transform.position;
+
             _owner.transform.position = Vector2.MoveTowards(
-                _owner.transform.position, _movingTarget, maxDistanceDelta);
+                _owner.transform.position, _movingTarget, speed * deltaTime);
+
+            Velocity = ((Vector2)_owner.transform.position - previousPosition) / deltaTime;
 
             if (Vector2.Distance(_owner.transform.position, _movingTarget) < 0.01f)
             {
@@ -118,6 +176,15 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
                 SnapOwner();
                 _isMoving = false;
             }
+        }
+
+        private Vector2 GetDirectionByInput(Vector2 input) 
+        {
+            if (input.x > 0) return Vector2.right;
+            else if (input.x < 0) return Vector2.left;
+            else if (input.y > 0) return Vector2.up;
+            else if (input.y < 0) return Vector2.down;
+            else return Vector2.zero;
         }
 
         private void HitEntities(HashSet<GameObject> entities) 
@@ -145,14 +212,8 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
             _currentCoord = coord;
         }
 
-        public Vector2 GetDirection(Vector2 input) 
-        {
-            if (input.x > 0) return Vector2.right;
-            else if (input.x < 0) return Vector2.left;
-            else if (input.y > 0) return Vector2.up;
-            else if (input.y < 0) return Vector2.down;
-            else return Vector2.zero;
-        }
+        [System.Obsolete("Get direction is obselete, use property FaceDirection instead")]
+        public Vector2 GetDirection(Vector2 input) => FaceDirectionVector;
 
         public void ReleaseCurrentCell(GameObject deadEntity = null)
         {
