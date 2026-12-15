@@ -133,7 +133,14 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
                 isPaused, releaseCurrentCellOnMovingStart);
         }
 
-        public void Move(Vector2 input, float speed, float deltaTime, bool isPaused = false,
+        public void Move(Vector2 input, float speed, float deltaTime,
+            bool isPaused = false, bool releaseCurrentCellOnMovingStart = false)
+        {
+            Move(input, speed, deltaTime, false, isPaused, releaseCurrentCellOnMovingStart);
+        }
+
+        public void Move(Vector2 input, float speed, float deltaTime, 
+            bool keepDirectionIfCantMoveToTarget, bool isPaused = false, 
             bool releaseCurrentCellOnMovingStart = false)
         {
             if (!IsValidGrid() || !_initiallySnapped) return;
@@ -144,9 +151,12 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
 
                 if (direction == Vector2.zero) return;
 
+                if (!keepDirectionIfCantMoveToTarget)
+                    FaceDirectionVector = direction;
+
                 _movingTarget = (Vector2)_owner.transform.position + direction * GridManager.Source.CellSize;
 
-                if (!CanMoveToTarget(out var entities))
+                if (!CanMoveToTarget(_movingTarget, out var entities))
                 {
                     _isMoving = false;
                     HitEntities(entities);
@@ -235,14 +245,14 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
             return manager != null && manager.Source != null && manager.Source.IsGridGenerated;
         }
 
-        private bool CanMoveToTarget(out HashSet<GameObject> targetEntities)
+        private bool CanMoveToTarget(Vector2 movePosition, out HashSet<GameObject> targetEntities)
         {
             var currentGrid = CurrentGrid;
             targetEntities = new HashSet<GameObject>();
 
             if (currentGrid == null) return false;
 
-            Vector3Int targetCoord = currentGrid.WorldToLocalCell(_movingTarget);
+            Vector3Int targetCoord = currentGrid.WorldToLocalCell(movePosition);
 
             var currentLayerState = currentGrid.GridData[targetCoord.x, targetCoord.y, targetCoord.z].State;
             targetEntities = currentGrid.GridData[targetCoord.x, targetCoord.y, targetCoord.z].Entities;
