@@ -7,11 +7,11 @@ namespace UnityGameStarter.UI
     /// An initializer for UI Navigation System in specific UI.
     /// This component ensures that the UI's first selected element will be defined correctly by the event system
     /// </summary>
-    public class UINavigationInitializer : UIBehaviour
+    public class UINavigationInitializer : MonoBehaviour
     {
         [SerializeField] private GameObject firstSelected;
 
-        public override void OnOpened()
+        private void OnEnable()
         {
             var system = EventSystem.current;
 
@@ -25,7 +25,5 @@ namespace UnityGameStarter.UI
 
             system.SetSelectedGameObject(firstSelected);
         }
-
-        public override void OnClosed() { }
     }
 }
