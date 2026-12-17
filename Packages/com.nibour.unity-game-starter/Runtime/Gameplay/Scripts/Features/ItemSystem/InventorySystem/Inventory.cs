@@ -45,7 +45,7 @@ namespace UnityGameStarter.Gameplay.Item
                 return false;
             }
 
-            var slot = _slots.FirstOr(x => x != null && x.data == item.Data);
+            var slot = _slots.FirstOrDefault(x => x != null && x.data == item.Data);
 
             if (slot != null && slot.number < maxItemStack)
                 slot.number++;
