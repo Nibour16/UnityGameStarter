@@ -104,8 +104,7 @@ namespace UnityGameStarter.UI
         #region Private Methods
         private void InitializeRoot(UIRoot root)
         {
-            if (!_ui.TryGetValue(root, out var collection))
-                return;
+            if (!_ui.TryGetValue(root, out var collection)) return;
 
             foreach (var ui in collection.Values)
             {

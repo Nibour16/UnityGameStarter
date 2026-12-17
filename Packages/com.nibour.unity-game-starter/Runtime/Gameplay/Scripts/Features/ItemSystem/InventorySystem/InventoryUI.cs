@@ -15,10 +15,8 @@ namespace UnityGameStarter.Gameplay.Item
 
         private ItemUI[] _slots;
 
-        public override void Init()
+        private void Awake()
         {
-            base.Init();
-
             _slots = new ItemUI[inventory.MaxItemSlots];
 
             var trans = content? content : transform;
@@ -71,16 +69,27 @@ namespace UnityGameStarter.Gameplay.Item
                     slot.SetUI(data);
                     break;
                 }
+                else if (slot.data.Name.text == data.Name &&
+                    e.currentStack <= inventory.MaxItemStack)
+                {
+                    slot.SetItemNumber(e.currentStack);
+                    break;
+                }
             }
         }
 
         [EventListener]
-        private void OnItemRemoved(ItemRemovingEvent e) 
+        private void OnItemRemoved(ItemRemovedEvent e) 
         {
             foreach(var slot in _slots) 
             {
-                if (slot.data.Name.text == e.item.name)
-                    slot.Clear();
+                if (slot.data.Name.text == e.item.name) 
+                {
+                    if (e.currentStack > 0)
+                        slot.SetItemNumber(e.currentStack);
+                    else
+                        slot.Clear();
+                }
             }
         }
     }

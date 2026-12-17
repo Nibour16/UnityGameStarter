@@ -43,5 +43,14 @@ namespace UnityGameStarter.Gameplay.Item
 
             description.SetText(newDescription);
         }
+
+        public void SetItemNumber(int number)
+        {
+            var itemNumber = data.ItemNumber;
+
+            if (itemNumber == null) return;
+
+            itemNumber.SetText("{0}", number);
+        }
     }
 }

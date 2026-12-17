@@ -1,6 +1,4 @@
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityGameStarter.CommonData;
 
 namespace UnityGameStarter.Gameplay.Item 
@@ -26,17 +24,5 @@ namespace UnityGameStarter.Gameplay.Item
         public Material IconMaterial => iconMaterial;
 
         public GameObject Item => item;
-    }
-
-    [System.Serializable]
-    public class ItemUIData
-    {
-        [SerializeField] private TMP_Text itemName;
-        [SerializeField] private TMP_Text description;
-        [SerializeField] private Image icon;
-
-        public TMP_Text Name => itemName;
-        public TMP_Text Description => description;
-        public Image Icon => icon;
     }
 }
