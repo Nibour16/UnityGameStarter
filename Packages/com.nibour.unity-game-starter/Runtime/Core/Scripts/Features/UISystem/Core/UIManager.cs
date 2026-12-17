@@ -109,7 +109,7 @@ namespace UnityGameStarter.UI
 
             foreach (var ui in collection.Values)
             {
-                var uiComps = ui.GetComponents<IUIComponent>();
+                var uiComps = ui.GetComponentsInChildren<IUIComponent>();
 
                 foreach (var comp in uiComps)
                     comp.Init();

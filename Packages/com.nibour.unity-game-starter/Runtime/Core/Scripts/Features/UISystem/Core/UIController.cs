@@ -44,13 +44,7 @@ namespace UnityGameStarter.UI
 
             if (!IsValidUIElement(rect, uiName)) return false;
 
-            rect.gameObject.SetActive(true);
-            _lastOpenedUI = rect;
-
-            var uiComps = rect.GetComponents<IUIComponent>();
-
-            foreach (var comp in uiComps)
-                comp.OnOpened();
+            OpenAnyUI(rect);
 
             return true;
         }
@@ -67,22 +61,30 @@ namespace UnityGameStarter.UI
 
         public bool OpenUI<T>(T uiComponent, bool printLogIfNotFound = false) where T : Component
             => OpenUI(DefaultRoot, uiComponent, printLogIfNotFound);
+
+        public void OpenAnyUI(RectTransform rect) 
+        {
+            if (!rect)
+                throw new ArgumentNullException($"UI Manager: the input UI Component is not valid");
+
+            rect.gameObject.SetActive(true);
+            _lastOpenedUI = rect;
+
+            var uiComps = rect.GetComponentsInChildren<IUIComponent>();
+
+            foreach (var comp in uiComps)
+                comp.OnOpened();
+        }
         #endregion
 
-        #region API - Close UI
+            #region API - Close UI
         public bool CloseUI(UIRoot root, string uiName, bool printLogIfNotFound = false)
         {
             if (!UIManager.Instance.TryGetRect(root, uiName, out var rect, printLogIfNotFound)) return false;
 
             if (!IsValidUIElement(rect, uiName)) return false;
 
-            var uiComps = rect.GetComponents<IUIComponent>();
-
-            foreach (var comp in uiComps)
-                comp.OnClosed();
-
-            rect.gameObject.SetActive(false);
-            _lastClosedUI = rect;
+            CloseAnyUI(rect);
 
             return true;
         }
@@ -99,6 +101,20 @@ namespace UnityGameStarter.UI
 
         public bool CloseUI<T>(T uiComponent, bool printLogIfNotFound = false) where T : Component
             => CloseUI(DefaultRoot, uiComponent, printLogIfNotFound);
+
+        public void CloseAnyUI(RectTransform rect) 
+        {
+            if (!rect)
+                throw new ArgumentNullException($"UI Manager: the input UI Component is not valid");
+
+            var uiComps = rect.GetComponentsInChildren<IUIComponent>();
+
+            foreach (var comp in uiComps)
+                comp.OnClosed();
+
+            rect.gameObject.SetActive(false);
+            _lastClosedUI = rect;
+        }
         #endregion
 
         #region API - Get UI
