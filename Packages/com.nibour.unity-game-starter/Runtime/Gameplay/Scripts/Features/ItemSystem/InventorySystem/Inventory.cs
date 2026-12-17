@@ -3,7 +3,6 @@ using System.Linq;
 
 using UnityEngine;
 using UnityGameStarter.Events;
-using static Codice.Client.Common.Connection.AskCredentialsToUser;
 
 namespace UnityGameStarter.Gameplay.Item 
 {
@@ -18,7 +17,7 @@ namespace UnityGameStarter.Gameplay.Item
         [SerializeField, Min(1)] private int maxItemSlots = 10;
         [SerializeField, Range(1, float.MaxValue)] private int maxItemStack = 99;
 
-        private readonly List<InventorySlot> _slots;
+        private readonly List<InventorySlot> _slots = new();
         public int MaxItemSlots => maxItemSlots;
         public int MaxItemStack => maxItemStack;
 
@@ -46,7 +45,7 @@ namespace UnityGameStarter.Gameplay.Item
                 return false;
             }
 
-            var slot = _slots.Find(x => x.data == item.Data);
+            var slot = _slots.FirstOr(x => x != null && x.data == item.Data);
 
             if (slot != null && slot.number < maxItemStack)
                 slot.number++;
