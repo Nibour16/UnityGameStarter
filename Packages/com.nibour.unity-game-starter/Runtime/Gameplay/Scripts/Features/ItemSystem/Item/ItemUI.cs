@@ -5,15 +5,22 @@ namespace UnityGameStarter.Gameplay.Item
     internal class ItemUI : MonoBehaviour
     {
         public ItemUIData data;
+        public bool IsSet { get; private set; }
 
         public void SetUI(ItemData data) 
         {
             SetIcon(data.Icon, data.IconColor, data.IconMaterial);
             SetItemName(data.Name);
             SetItemDescription(data.Description);
+
+            IsSet = true;
         }
 
-        public void Clear() => data = null;
+        public void Clear()
+        {
+            data = null;
+            IsSet = false;
+        }
 
         public void SetIcon(Sprite newIcon, Color newColor, Material newMaterial = null) 
         {

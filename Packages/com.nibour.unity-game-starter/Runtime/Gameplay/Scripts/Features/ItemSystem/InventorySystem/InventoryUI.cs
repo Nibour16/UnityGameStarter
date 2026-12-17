@@ -1,5 +1,5 @@
 using System;
-
+using System.Linq;
 using UnityEngine;
 using UnityGameStarter.Events;
 using UnityGameStarter.Gameplay.UI.Menu;
@@ -21,7 +21,7 @@ namespace UnityGameStarter.Gameplay.Item
 
             var trans = content? content : transform;
 
-            var currentSlots = trans.GetComponentsInChildren<ItemUI>();
+            var currentSlots = trans.GetComponentsInChildren<ItemUI>(true);
 
             if (currentSlots.Length > _slots.Length)
             {
@@ -36,9 +36,6 @@ namespace UnityGameStarter.Gameplay.Item
             for (int i = 0; i < _slots.Length; i++) 
             {
                 if (_slots[i] != null) continue;
-
-                if (i < 0 || i >= _slots.Length)
-                    throw new IndexOutOfRangeException($"Invalid Slot: {i}, Slot length is: {_slots.Length}");
 
                 var slot = i < currentSlots.Length ? currentSlots[i] : null;
 
@@ -62,17 +59,22 @@ namespace UnityGameStarter.Gameplay.Item
         {
             var data = e.item.Data;
 
+            var existingSlot = _slots.FirstOrDefault(
+                (x) => x != null && x.IsSet && x.data.Name.text == data.Name);
+
+            if (existingSlot && e.currentStack <= inventory.MaxItemStack)
+            {
+                existingSlot.SetItemNumber(e.currentStack);
+                return;
+            }
+
             foreach (var slot in _slots) 
             {
-                if (slot == null) 
+                if (slot == null) continue;
+
+                if (!slot.IsSet)
                 {
                     slot.SetUI(data);
-                    break;
-                }
-                else if (slot.data.Name.text == data.Name &&
-                    e.currentStack <= inventory.MaxItemStack)
-                {
-                    slot.SetItemNumber(e.currentStack);
                     break;
                 }
             }
@@ -83,6 +85,8 @@ namespace UnityGameStarter.Gameplay.Item
         {
             foreach(var slot in _slots) 
             {
+                if (slot == null || !slot.IsSet) continue;
+
                 if (slot.data.Name.text == e.item.name) 
                 {
                     if (e.currentStack > 0)
