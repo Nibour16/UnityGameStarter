@@ -15,7 +15,7 @@ namespace UnityGameStarter.Gameplay.Item
     public class Inventory : MonoBehaviour
     {
         [SerializeField, Min(1)] private int maxItemSlots = 10;
-        [SerializeField, Range(1, float.MaxValue)] private int maxItemStack = 99;
+        [SerializeField, Min(1)] private int maxItemStack = 99;
 
         private readonly List<InventorySlot> _slots = new();
         public int MaxItemSlots => maxItemSlots;
