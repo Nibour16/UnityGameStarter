@@ -4,11 +4,24 @@ namespace UnityGameStarter.Gameplay.Item
 {
     internal class ItemUI : MonoBehaviour
     {
-        public ItemUIData data;
+        [SerializeField] private ItemUIData uiData;
+
+        private ItemData _data;
+        private int _stack = 0;
+
+        public ItemData Data => _data;
+        public int Stack => _stack;
         public bool IsSet { get; private set; }
+
+        private void Awake()
+        {
+            UpdateNumberTextVisibility();
+        }
 
         public void SetUI(ItemData data) 
         {
+            _data = data;
+
             SetIcon(data.Icon, data.IconColor, data.IconMaterial);
             SetItemName(data.Name);
             SetItemDescription(data.Description);
@@ -18,13 +31,21 @@ namespace UnityGameStarter.Gameplay.Item
 
         public void Clear()
         {
-            data = null;
+            _data = null;
+            _stack = 0;
+            uiData = null;
             IsSet = false;
         }
 
-        public void SetIcon(Sprite newIcon, Color newColor, Material newMaterial = null) 
+        public void SetIcon(ItemData data) 
         {
-            var icon = data.Icon;
+            _data = data;
+            SetIcon(data.Icon, data.IconColor, data.IconMaterial);
+        }
+
+        private void SetIcon(Sprite newIcon, Color newColor, Material newMaterial = null) 
+        {
+            var icon = uiData.Icon;
 
             if (icon == null) return;
 
@@ -33,18 +54,30 @@ namespace UnityGameStarter.Gameplay.Item
             icon.material = newMaterial;
         }
 
-        public void SetItemName(string newName) 
+        public void SetItemName(ItemData data) 
         {
-            var name = data.Name;
+            _data = data;
+            SetItemName(data.Name);
+        }
+
+        private void SetItemName(string newName) 
+        {
+            var name = uiData.Name;
 
             if (name == null) return;
 
             name.SetText(newName);
         }
 
-        public void SetItemDescription(string newDescription) 
+        public void SetItemDescription(ItemData data)
         {
-            var description = data.Description;
+            _data = data;
+            SetItemDescription(data.Description);
+        }
+
+        private void SetItemDescription(string newDescription) 
+        {
+            var description = uiData.Description;
 
             if (description == null) return;
 
@@ -53,11 +86,23 @@ namespace UnityGameStarter.Gameplay.Item
 
         public void SetItemNumber(int number)
         {
-            var itemNumber = data.ItemNumber;
+            _stack = number;
+            var itemNumber = uiData.ItemNumber;
 
             if (itemNumber == null) return;
 
             itemNumber.SetText("{0}", number);
+            UpdateNumberTextVisibility();
+        }
+
+        private void UpdateNumberTextVisibility() 
+        {
+            if (!uiData.ItemNumber) return;
+            
+            if (_stack > 1)
+                uiData.ItemNumber.enabled = true;
+            else
+                uiData.ItemNumber.enabled = false;
         }
     }
 }

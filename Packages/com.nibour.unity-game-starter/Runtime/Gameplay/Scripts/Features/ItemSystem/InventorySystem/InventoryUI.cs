@@ -2,12 +2,12 @@ using System;
 using System.Linq;
 using UnityEngine;
 using UnityGameStarter.Events;
-using UnityGameStarter.Gameplay.UI.Menu;
+using UnityGameStarter.RuntimeCore;
 
 namespace UnityGameStarter.Gameplay.Item 
 {
     [RequireComponent(typeof(EventListenerRegister))]
-    public class InventoryUI : PauseMenuBehaviour, IAutoEventListener
+    public class InventoryUI : MonoBehaviour, IAutoEventListener
     {
         [SerializeField] private Inventory inventory;
         [SerializeField] private ItemUI uiPrefab;
@@ -15,7 +15,8 @@ namespace UnityGameStarter.Gameplay.Item
 
         private ItemUI[] _slots;
 
-        private void Awake()
+        [EventListener]
+        private void Initialize(GameObjectInitialize initialize)
         {
             _slots = new ItemUI[inventory.MaxItemSlots];
 
@@ -60,9 +61,9 @@ namespace UnityGameStarter.Gameplay.Item
             var data = e.item.Data;
 
             var existingSlot = _slots.FirstOrDefault(
-                (x) => x != null && x.IsSet && x.data.Name.text == data.Name);
+                (x) => x != null && x.IsSet && x.Data.Name == data.Name);
 
-            if (existingSlot && e.currentStack <= inventory.MaxItemStack)
+            if (existingSlot && existingSlot.Stack < inventory.MaxItemStack)
             {
                 existingSlot.SetItemNumber(e.currentStack);
                 return;
@@ -87,7 +88,7 @@ namespace UnityGameStarter.Gameplay.Item
             {
                 if (slot == null || !slot.IsSet) continue;
 
-                if (slot.data.Name.text == e.item.name) 
+                if (slot.Data.Name == e.item.name) 
                 {
                     if (e.currentStack > 0)
                         slot.SetItemNumber(e.currentStack);

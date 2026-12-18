@@ -16,15 +16,13 @@ namespace UnityGameStarter.Events
 
         private bool _isRegistered = false;
 
-        private void Awake() 
-        { 
-            _listeners = GetComponents<IAutoEventListener>();
-            Register();
-        }
         private void OnDestroy() => Unregister();
 
-        private void Register() 
+        internal void Register() 
         {
+            if (_listeners == null || _listeners.Length <= 0)
+                _listeners = GetComponents<IAutoEventListener>();
+
             if (_isRegistered) return;
             
             if (!EventManager.TryGetInstance(out var instance)) return;
