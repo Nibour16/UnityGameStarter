@@ -88,7 +88,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37a2bf2d3569ad84a9f0dc544811c6f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnityGameStarter.Gameplay.Item.ItemUI
-  data:
+  uiData:
     itemName: {fileID: 0}
+    itemNumber: {fileID: 0}
     description: {fileID: 0}
     icon: {fileID: 4063169256997805067}

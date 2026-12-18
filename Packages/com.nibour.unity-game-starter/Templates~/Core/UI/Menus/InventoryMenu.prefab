@@ -454,6 +454,9 @@ PrefabInstance:
       addedObject: {fileID: 4902631262279371398}
     - targetCorrespondingSourceObject: {fileID: 3788991826548297170, guid: ebd6c9536bb9f8f40a9d3ea5633a7e9a, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 7355403983749845286}
+    - targetCorrespondingSourceObject: {fileID: 3788991826548297170, guid: ebd6c9536bb9f8f40a9d3ea5633a7e9a, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 5591488745174991233}
     - targetCorrespondingSourceObject: {fileID: 2435603631965046799, guid: ebd6c9536bb9f8f40a9d3ea5633a7e9a, type: 3}
       insertIndex: -1
@@ -570,8 +573,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63c99e74931a8734d9f1ffd5dc3d0acf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnityGameStarter.Gameplay.Item.Inventory
-  slots: []
   maxItemSlots: 45
+  maxItemStack: 1
 --- !u!114 &4902631262279371398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -584,10 +587,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d463d91ec52e381468f66f2f6a7e7a35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnityGameStarter.Gameplay.Item.InventoryUI
-  pauseGame: 1
   inventory: {fileID: 4230622537177524159}
   uiPrefab: {fileID: 7542819891589148472, guid: 7803de04878f56c41a55410994ba0508, type: 3}
   content: {fileID: 5243975753395331543}
+--- !u!114 &7355403983749845286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9082074725450174070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e00363b2671eae84191cf24fd46e2a65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityGameStarter.Runtime.Gameplay::UnityGameStarter.Gameplay.UI.Menu.PauseMenuBehaviour
+  pauseGame: 1
 --- !u!114 &5591488745174991233
 MonoBehaviour:
   m_ObjectHideFlags: 0
