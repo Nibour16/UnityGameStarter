@@ -3,12 +3,12 @@ namespace UnityGameStarter.Gameplay.Item
     public abstract class ItemCollectionEvent
     {
         public readonly BaseItem item;
-        public readonly int currentStack;
+        public readonly int stack;
 
-        public ItemCollectionEvent(BaseItem item, int currentStack)
+        public ItemCollectionEvent(BaseItem item, int stack)
         {
             this.item = item;
-            this.currentStack = currentStack;
+            this.stack = stack;
         }
     }
 
@@ -16,7 +16,7 @@ namespace UnityGameStarter.Gameplay.Item
     {
         public readonly string log;
 
-        public ItemCollectedEvent(BaseItem item, int currentStack, string log = "") : base(item, currentStack) 
+        public ItemCollectedEvent(BaseItem item, int stack, string log = "") : base(item, stack) 
         {
             this.log = log;
         }
@@ -24,6 +24,6 @@ namespace UnityGameStarter.Gameplay.Item
 
     public class ItemRemovedEvent : ItemCollectionEvent
     {
-        public ItemRemovedEvent(BaseItem item, int currentStack) : base(item, currentStack) { }
+        public ItemRemovedEvent(BaseItem item, int stack) : base(item, stack) { }
     }
 }

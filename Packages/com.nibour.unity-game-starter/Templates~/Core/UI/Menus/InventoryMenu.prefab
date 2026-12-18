@@ -574,7 +574,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnityGameStarter.Gameplay.Item.Inventory
   maxItemSlots: 45
-  maxItemStack: 1
+  maxItemStack: 99
 --- !u!114 &4902631262279371398
 MonoBehaviour:
   m_ObjectHideFlags: 0

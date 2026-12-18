@@ -61,11 +61,11 @@ namespace UnityGameStarter.Gameplay.Item
             var data = e.item.Data;
 
             var existingSlot = _slots.FirstOrDefault(
-                (x) => x != null && x.IsSet && x.Data.Name == data.Name);
+                (x) => x != null && x.IsSet && x.Data == data);
 
             if (existingSlot && existingSlot.Stack < inventory.MaxItemStack)
             {
-                existingSlot.SetItemNumber(e.currentStack);
+                existingSlot.SetItemNumber(data, e.stack);
                 return;
             }
 
@@ -88,10 +88,10 @@ namespace UnityGameStarter.Gameplay.Item
             {
                 if (slot == null || !slot.IsSet) continue;
 
-                if (slot.Data.Name == e.item.name) 
+                if (slot.Data == e.item.Data) 
                 {
-                    if (e.currentStack > 0)
-                        slot.SetItemNumber(e.currentStack);
+                    if (slot.Stack > 0)
+                        slot.SetItemNumber(e.stack);
                     else
                         slot.Clear();
                 }

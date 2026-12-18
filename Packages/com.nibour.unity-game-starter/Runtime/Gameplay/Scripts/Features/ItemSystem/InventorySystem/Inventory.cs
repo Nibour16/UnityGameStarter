@@ -45,11 +45,9 @@ namespace UnityGameStarter.Gameplay.Item
                 return false;
             }
 
-            var slot = _slots.FirstOrDefault(x => x != null && x.data == item.Data);
+            var slot = _slots.FirstOrDefault(x => x != null && x.data == item.Data && x.number < maxItemStack);
 
-            if (slot != null && slot.number < maxItemStack)
-                slot.number++;
-            else
+            if (slot == null)
             {
                 if (_slots.Count >= maxItemSlots)
                 {
@@ -57,9 +55,11 @@ namespace UnityGameStarter.Gameplay.Item
                     return false;
                 }
 
-                slot = new InventorySlot { data = item.Data, number = 1 };
+                slot = new InventorySlot { data = item.Data };
                 _slots.Add(slot);
             }
+
+            slot.number++;
 
             reason = "Success";
             item.OnAdded();

@@ -13,6 +13,10 @@ namespace UnityGameStarter.Gameplay.Item
         protected virtual void Awake() 
         {
             data.item = gameObject;
+            data.Name = gameObject.name;
+
+            if (TryGetComponent<SpriteRenderer>(out var renderer))
+                data.Icon = renderer.sprite;
         }
     }
 }

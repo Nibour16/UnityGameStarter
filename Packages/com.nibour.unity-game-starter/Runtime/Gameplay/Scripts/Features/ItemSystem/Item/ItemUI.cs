@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace UnityGameStarter.Gameplay.Item
 {
-    internal class ItemUI : MonoBehaviour
+    public class ItemUI : MonoBehaviour
     {
         [SerializeField] private ItemUIData uiData;
 
@@ -18,18 +18,19 @@ namespace UnityGameStarter.Gameplay.Item
             UpdateNumberTextVisibility();
         }
 
-        public void SetUI(ItemData data) 
+        internal void SetUI(ItemData data) 
         {
             _data = data;
 
             SetIcon(data.Icon, data.IconColor, data.IconMaterial);
             SetItemName(data.Name);
+            SetItemNumber(1);
             SetItemDescription(data.Description);
 
             IsSet = true;
         }
 
-        public void Clear()
+        internal void Clear()
         {
             _data = null;
             _stack = 0;
@@ -37,10 +38,21 @@ namespace UnityGameStarter.Gameplay.Item
             IsSet = false;
         }
 
-        public void SetIcon(ItemData data) 
+        internal void SetItemNumber(ItemData data, int number)
         {
             _data = data;
-            SetIcon(data.Icon, data.IconColor, data.IconMaterial);
+            SetItemNumber(number);
+        }
+
+        internal void SetItemNumber(int number)
+        {
+            _stack = number;
+            var itemNumber = uiData.ItemNumber;
+
+            if (itemNumber == null) return;
+
+            itemNumber.SetText("{0}", number);
+            UpdateNumberTextVisibility();
         }
 
         private void SetIcon(Sprite newIcon, Color newColor, Material newMaterial = null) 
@@ -54,12 +66,6 @@ namespace UnityGameStarter.Gameplay.Item
             icon.material = newMaterial;
         }
 
-        public void SetItemName(ItemData data) 
-        {
-            _data = data;
-            SetItemName(data.Name);
-        }
-
         private void SetItemName(string newName) 
         {
             var name = uiData.Name;
@@ -69,12 +75,6 @@ namespace UnityGameStarter.Gameplay.Item
             name.SetText(newName);
         }
 
-        public void SetItemDescription(ItemData data)
-        {
-            _data = data;
-            SetItemDescription(data.Description);
-        }
-
         private void SetItemDescription(string newDescription) 
         {
             var description = uiData.Description;
@@ -82,17 +82,6 @@ namespace UnityGameStarter.Gameplay.Item
             if (description == null) return;
 
             description.SetText(newDescription);
-        }
-
-        public void SetItemNumber(int number)
-        {
-            _stack = number;
-            var itemNumber = uiData.ItemNumber;
-
-            if (itemNumber == null) return;
-
-            itemNumber.SetText("{0}", number);
-            UpdateNumberTextVisibility();
         }
 
         private void UpdateNumberTextVisibility() 

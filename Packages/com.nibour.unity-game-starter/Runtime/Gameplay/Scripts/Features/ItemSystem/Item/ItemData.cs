@@ -17,9 +17,30 @@ namespace UnityGameStarter.Gameplay.Item
 
         internal GameObject item;
 
-        public string Name => itemName;
+        private string _name;
+        private Sprite _icon;
+
+        public string Name 
+        {
+            get 
+            {
+                if (string.IsNullOrEmpty(itemName)) return itemName;
+
+                return _name;
+            }
+            internal set => _name = value;
+        }
         public string Description => description;
-        public Sprite Icon => icon;
+        public Sprite Icon 
+        {
+            get 
+            {
+                if (icon) return icon;
+
+                return _icon;
+            }
+            internal set => _icon = value;
+        }
         public Color IconColor => iconColor;
         public Material IconMaterial => iconMaterial;
 
