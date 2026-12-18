@@ -58,7 +58,7 @@ namespace UnityGameStarter.Gameplay.Item
         [EventListener]
         private void OnItemCollected(ItemCollectedEvent e) 
         {
-            var data = e.item.Data;
+            var data = e.item;
 
             var existingSlot = _slots.FirstOrDefault(
                 (x) => x != null && x.IsSet && x.Data == data);
@@ -88,7 +88,7 @@ namespace UnityGameStarter.Gameplay.Item
             {
                 if (slot == null || !slot.IsSet) continue;
 
-                if (slot.Data == e.item.Data) 
+                if (slot.Data == e.item) 
                 {
                     if (slot.Stack > 0)
                         slot.SetItemNumber(e.stack);
