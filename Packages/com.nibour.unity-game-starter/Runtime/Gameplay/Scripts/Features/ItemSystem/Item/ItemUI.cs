@@ -5,6 +5,7 @@ namespace UnityGameStarter.Gameplay.Item
     public class ItemUI : MonoBehaviour
     {
         [SerializeField] private ItemUIData uiData;
+        [SerializeField] private Color initialColor;
 
         private ItemData _data;
         private int _stack = 0;
@@ -15,6 +16,7 @@ namespace UnityGameStarter.Gameplay.Item
 
         private void Awake()
         {
+            uiData.Icon.color = initialColor;
             UpdateNumberTextVisibility();
         }
 
@@ -32,9 +34,11 @@ namespace UnityGameStarter.Gameplay.Item
 
         internal void Clear()
         {
+            uiData.Icon.color = initialColor;
+            uiData.Icon.sprite = null;
+
             _data = null;
             _stack = 0;
-            uiData = null;
             IsSet = false;
         }
 
@@ -86,7 +90,7 @@ namespace UnityGameStarter.Gameplay.Item
 
         private void UpdateNumberTextVisibility() 
         {
-            if (!uiData.ItemNumber) return;
+            if (uiData == null || !uiData.ItemNumber) return;
             
             if (_stack > 1)
                 uiData.ItemNumber.enabled = true;

@@ -85,7 +85,7 @@ namespace UnityGameStarter.Gameplay.Item
 
             var slot = _slots.Find(x => x.data == item);
 
-            if (slot == null) return false;
+            if (slot == null || slot.number <= 0) return false;
 
             slot.number--;
 
