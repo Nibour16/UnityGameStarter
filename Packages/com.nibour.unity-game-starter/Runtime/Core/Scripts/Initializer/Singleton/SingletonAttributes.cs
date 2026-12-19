@@ -3,7 +3,6 @@ using UnityGameStarter.StarterAttributes;
 
 namespace UnityGameStarter.SingletonPattern 
 {
-
     [AttributeUsage(AttributeTargets.Class, Inherited = false)]
     public sealed class RuntimeSingletonAttribute : OrderedAttribute
     {
