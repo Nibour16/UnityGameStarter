@@ -16,7 +16,9 @@ namespace UnityGameStarter.Gameplay.Item
 
         private void Awake()
         {
-            uiData.Icon.color = initialColor;
+            if (_data)
+                uiData.Icon.color = initialColor;
+            
             UpdateNumberTextVisibility();
         }
 
