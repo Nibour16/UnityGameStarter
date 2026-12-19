@@ -59,6 +59,9 @@ namespace UnityGameStarter.Gameplay.Item
 
             itemNumber.SetText("{0}", number);
             UpdateNumberTextVisibility();
+
+            if (_stack <= 0)
+                Clear();
         }
 
         private void SetIcon(Sprite newIcon, Color newColor, Material newMaterial = null) 
