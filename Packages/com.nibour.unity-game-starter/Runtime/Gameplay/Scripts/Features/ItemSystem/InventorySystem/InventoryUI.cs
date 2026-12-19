@@ -90,7 +90,7 @@ namespace UnityGameStarter.Gameplay.Item
 
                 if (slot.Data == e.item) 
                 {
-                    if (e.stack > 0)
+                    if (slot.Stack > 0)
                         slot.SetItemNumber(e.stack);
                     else
                         slot.Clear();
