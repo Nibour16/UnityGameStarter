@@ -1,4 +1,3 @@
-using System;
 using UnityGameStarter.SingletonPattern;
 
 namespace UnityGameStarter.SaveAndLoad
@@ -8,23 +7,24 @@ namespace UnityGameStarter.SaveAndLoad
     {
         protected abstract TSaveStrategy Strategy { get; }
 
-        public void Save<TSavable, TSaveData>(TSavable savable, Func<TSavable, TSaveData> factory)
-            where TSavable : ISavable where TSaveData : SaveData
+        public void Save<TSavable, TSaveData>(TSavable savable)
+            where TSavable : ISavable<TSaveData> where TSaveData : SaveData
         {
             ValidateStrategy();
-            Strategy.Save(savable, factory);
+            Strategy.Save<TSavable, TSaveData>(savable);
         }
 
-        public TSaveData Load<TSaveData>(string fileName) where TSaveData : SaveData
+        public void Load<TSavable, TSaveData>(TSavable savable) 
+            where TSavable : ISavable<TSaveData> where TSaveData : SaveData
         {
             ValidateStrategy();
-            return Strategy.Load<TSaveData>(fileName); 
+            savable.OnLoaded(Strategy.Load<TSaveData>(savable.FileName)); 
         }
 
         protected void ValidateStrategy() 
         {
             if (Strategy == null)
-                throw new ArgumentNullException("Save Strategy is not defined!");
+                throw new System.InvalidOperationException("Save Strategy is not defined!");
         }
     }
 }

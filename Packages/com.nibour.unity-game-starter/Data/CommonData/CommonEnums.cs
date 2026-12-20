@@ -6,4 +6,12 @@ namespace UnityGameStarter.CommonData
         Initializing,
         Initialized
     }
+
+    public enum ActivateState
+    {
+        Active,
+        Disable,
+        Destroy,
+        Invalid
+    }
 }
