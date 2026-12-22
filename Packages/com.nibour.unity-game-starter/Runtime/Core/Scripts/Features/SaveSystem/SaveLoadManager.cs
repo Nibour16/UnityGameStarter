@@ -15,6 +15,12 @@ namespace UnityGameStarter.SaveAndLoad
             Strategy.Save<TSavable, TSaveData>(savable);
         }
 
+        public TSaveData Load<TSaveData>(string fileName)  where TSaveData : SaveData
+        {
+            ValidateStrategy();
+            return Strategy.Load<TSaveData>(fileName);
+        }
+
         public void Load<TSavable, TSaveData>(TSavable savable) 
             where TSavable : ISavable<TSaveData> where TSaveData : SaveData
         {
