@@ -1,33 +1,24 @@
 using UnityEngine;
+using UnityGameStarter.Service;
 
 namespace UnityGameStarter.Events
 {
-    public interface IAutoEventListener { }
+    public interface IAutoEventListener : IServiceListener { }
 
     /// <summary>
     /// Component to register event listener components automatically.
     /// Can register more than one component in the gameObject,
     /// but only support those with IAutoEventListener interface
     /// </summary>
-    public sealed class EventListenerRegister : MonoBehaviour
+    public sealed class EventListenerRegister : ServiceBehaviour<IAutoEventListener>
     {
         [SerializeField] private bool printLog = false;
-        private IAutoEventListener[] _listeners;
 
-        private bool _isRegistered = false;
-
-        private void OnDestroy() => Unregister();
-
-        internal void Register() 
+        protected override bool HandleRegister() 
         {
-            if (_listeners == null || _listeners.Length <= 0)
-                _listeners = GetComponents<IAutoEventListener>();
-
-            if (_isRegistered) return;
+            if (!EventManager.TryGetInstance(out var instance)) return false;
             
-            if (!EventManager.TryGetInstance(out var instance)) return;
-            
-            foreach (var listener in _listeners)
+            foreach (var listener in Listeners)
             {
                 instance.Register(listener);
 
@@ -35,16 +26,14 @@ namespace UnityGameStarter.Events
                     Debug.Log($"{listener} has registered");
             }
 
-            _isRegistered = true;
+            return true;
         }
 
-        private void Unregister() 
+        protected override bool HandleUnregister() 
         {
-            if (!_isRegistered) return;
-            
-            if (!EventManager.TryGetInstance(out var instance)) return;
+            if (!EventManager.TryGetInstance(out var instance)) return false;
 
-            foreach (var listener in _listeners)
+            foreach (var listener in Listeners)
             {
                 instance.Unregister(listener);
 
@@ -52,7 +41,7 @@ namespace UnityGameStarter.Events
                     Debug.Log($"{listener} has unregistered");
             }
 
-            _isRegistered = false;
+            return true;
         }
     }
 }

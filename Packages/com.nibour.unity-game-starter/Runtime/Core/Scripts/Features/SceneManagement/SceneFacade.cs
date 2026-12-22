@@ -44,7 +44,13 @@ namespace UnityGameStarter.SceneManagement
         #endregion
 
         #region Registration
+        /// <remarks>
+        /// SceneLoadStart won't be executed during the game starts
+        /// </remarks>
         public void BindSceneLoadStart(Action<Scene, LoadSceneMode> e) => SceneLoadStarted += e;
+        /// <remarks>
+        /// SceneLoadStart won't be executed during the game starts
+        /// </remarks>
         public void UnbindSceneLoadStart(Action<Scene, LoadSceneMode> e) => SceneLoadStarted -= e;
 
         public void BindSceneLoaded(Action<Scene, LoadSceneMode> e) => SceneLoaded += e;

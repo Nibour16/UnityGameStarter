@@ -1,3 +1,4 @@
+using UnityEngine;
 using UnityGameStarter.SingletonPattern;
 
 namespace UnityGameStarter.SaveAndLoad
@@ -21,10 +22,34 @@ namespace UnityGameStarter.SaveAndLoad
             savable.OnLoaded(Strategy.Load<TSaveData>(savable.FileName)); 
         }
 
+        public void Delete(string fileName) 
+        {
+            ValidateStrategy();
+            Strategy.Delete(fileName);
+        }
+
+        public void Delete<TSavable, TSaveData>(TSavable savable)
+            where TSavable : ISavable<TSaveData> where TSaveData : SaveData
+        {
+            ValidateStrategy();
+            Strategy.Delete(savable.FileName);
+        }
+
         protected void ValidateStrategy() 
         {
             if (Strategy == null)
                 throw new System.InvalidOperationException("Save Strategy is not defined!");
+        }
+
+        public string GetSavePath(bool print = false) 
+        {
+            if (Strategy is not FileSaveStrategy strategy) return null;
+            
+            string path = strategy.SavePath;
+
+            if (print) Debug.Log(path);
+
+            return path;
         }
     }
 }

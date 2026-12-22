@@ -3,7 +3,7 @@ using System.IO;
 
 namespace UnityGameStarter.SaveAndLoad
 {
-    public class BinarySaveStrategy : SaveStrategy
+    public class BinarySaveStrategy : FileSaveStrategy
     {
         public override string FileType => "binary";
 

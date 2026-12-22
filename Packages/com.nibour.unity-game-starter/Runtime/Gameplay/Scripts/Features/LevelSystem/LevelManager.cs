@@ -9,7 +9,7 @@ using UnityGameStarter.SingletonPattern;
 namespace UnityGameStarter.Gameplay.LevelManagement 
 {
     [RequireComponent(typeof(EventListenerRegister))]
-    public class LevelManager : Singleton<LevelManager>, IAutoEventListener
+    public sealed class LevelManager : Singleton<LevelManager>, IAutoEventListener
     {
         #region Serialized Fields
         [SerializeField] private string mainSceneName;
