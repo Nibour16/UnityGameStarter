@@ -30,11 +30,27 @@ namespace UnityGameStarter.EditorUtilities.Installation
         {
             if (!DevelopmentMarker.IsDevelopmentProject(typeof(PackageSynchronizer),
                 _packageName, out string projectPath)) return;
-            
+
+            AssemblyReloadEvents.beforeAssemblyReload += DisposeWatchers;
             InitializeWatchers(projectPath);
 
             EditorApplication.update += OnEditorUpdate;
             EditorApplication.delayCall += Sync;
+        }
+
+        private static void DisposeWatchers()
+        {
+            if (_watchers == null) return;
+
+            foreach (var watcher in _watchers)
+            {
+                if (watcher == null) continue;
+
+                watcher.EnableRaisingEvents = false;
+                watcher.Dispose();
+            }
+
+            _watchers = null;
         }
 
         private static void InitializeWatchers(string projectPath)
@@ -44,7 +60,7 @@ namespace UnityGameStarter.EditorUtilities.Installation
             for (int i = 0; i < _directories.Length; i++)
             {
                 string sourcePath = Path.Combine(projectPath, _directories[i].source);
-
+                
                 if (!Directory.Exists(sourcePath)) continue;
 
                 var watcher = new FileSystemWatcher(sourcePath)
@@ -54,6 +70,7 @@ namespace UnityGameStarter.EditorUtilities.Installation
                         NotifyFilters.LastWrite | NotifyFilters.Size
                 };
 
+                watcher.Error += OnWatcherError;
                 watcher.Changed += OnSourceChanged;
                 watcher.Created += OnSourceChanged;
                 watcher.Deleted += OnSourceChanged;
@@ -64,8 +81,17 @@ namespace UnityGameStarter.EditorUtilities.Installation
             }
         }
 
+        private static void OnWatcherError(object sender, ErrorEventArgs args)
+        {
+            Debug.LogError($"[Unity Game Starter] FileSystemWatcher error: {args.GetException()}");
+            Interlocked.Exchange(ref _syncPending, 1);
+        }
+
         private static void OnSourceChanged(object sender, FileSystemEventArgs args)
-            => Interlocked.Exchange(ref _syncPending, 1);
+        {
+            Debug.Log($"[PackageSynchronizer] Changed: {args.FullPath}");
+            Interlocked.Exchange(ref _syncPending, 1);
+        }
 
         private static void OnSourceRenamed(object sender, RenamedEventArgs args)
             => Interlocked.Exchange(ref _syncPending, 1);
@@ -73,6 +99,8 @@ namespace UnityGameStarter.EditorUtilities.Installation
         private static void OnEditorUpdate()
         {
             if (Interlocked.Exchange(ref _syncPending, 0) == 0) return;
+
+            Debug.Log("[PackageSynchronizer] Sync scheduled.");
 
             EditorApplication.delayCall += Sync;
         }

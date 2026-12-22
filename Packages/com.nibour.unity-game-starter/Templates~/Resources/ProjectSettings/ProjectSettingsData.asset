@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c79c92fd11c8b444b84d1951e8a02b28, type: 3}
+  m_Name: ProjectSettingsData
+  m_EditorClassIdentifier: UnityGameStarter.Editor::UnityGameStarter.EditorUtilities.ProjectSettingsData
+  references:
+  - key: UnityGameStarter.EditorUtilities.StarterSettings.StarterSettingsRootEditor.UnityGameStarter.SettingsRoot
+    value:
+      _currentTypeName: UnityGameStarter.StarterSettings.StarterSettingsRoot, UnityGameStarter.Runtime,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      _stringValue: 
+      _intValue: 0
+      _floatValue: 0
+      _doubleValue: 0
+      _boolValue: 0
+      _vector2Value: {x: 0, y: 0}
+      _vector3Value: {x: 0, y: 0, z: 0}
+      _vector2IntValue: {x: 0, y: 0}
+      _vector3IntValue: {x: 0, y: 0, z: 0}
+      _colorValue: {r: 0, g: 0, b: 0, a: 0}
+      _objectValue: {fileID: 11400000, guid: 86b36fb8da816e842b716c54fb94ee37, type: 2}
+  - key: UnityGameStarter.TwoDExtension.EditorUtilities.SpriteBatchRuleOffer.UnityGameStarter.SpriteBatchRule
+    value:
+      _currentTypeName: UnityGameStarter.TwoDExtension.EditorUtilities.SpriteBatchRule,
+        UnityGameStarter.2DExtension.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      _stringValue: 
+      _intValue: 0
+      _floatValue: 0
+      _doubleValue: 0
+      _boolValue: 0
+      _vector2Value: {x: 0, y: 0}
+      _vector3Value: {x: 0, y: 0, z: 0}
+      _vector2IntValue: {x: 0, y: 0}
+      _vector3IntValue: {x: 0, y: 0, z: 0}
+      _colorValue: {r: 0, g: 0, b: 0, a: 0}
+      _objectValue: {fileID: 11400000, guid: e81629969bdcdb2418edfa82471b9a62, type: 2}
+  - key: UnityGameStarter.SettingsRoot
+    value:
+      _currentTypeName: UnityGameStarter.StarterSettings.StarterSettingsRoot, UnityGameStarter.Runtime,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      _stringValue: 
+      _intValue: 0
+      _floatValue: 0
+      _doubleValue: 0
+      _boolValue: 0
+      _vector2Value: {x: 0, y: 0}
+      _vector3Value: {x: 0, y: 0, z: 0}
+      _vector2IntValue: {x: 0, y: 0}
+      _vector3IntValue: {x: 0, y: 0, z: 0}
+      _colorValue: {r: 0, g: 0, b: 0, a: 0}
+      _objectValue: {fileID: 11400000, guid: 86b36fb8da816e842b716c54fb94ee37, type: 2}
+  - key: UnityGameStarter.SpriteBatchRule
+    value:
+      _currentTypeName: UnityGameStarter.TwoDExtension.EditorUtilities.SpriteBatchRule,
+        UnityGameStarter.2DExtension.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      _stringValue: 
+      _intValue: 0
+      _floatValue: 0
+      _doubleValue: 0
+      _boolValue: 0
+      _vector2Value: {x: 0, y: 0}
+      _vector3Value: {x: 0, y: 0, z: 0}
+      _vector2IntValue: {x: 0, y: 0}
+      _vector3IntValue: {x: 0, y: 0, z: 0}
+      _colorValue: {r: 0, g: 0, b: 0, a: 0}
+      _objectValue: {fileID: 11400000, guid: e81629969bdcdb2418edfa82471b9a62, type: 2}

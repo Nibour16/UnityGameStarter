@@ -503,6 +503,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 720684324810919035, guid: 510ac073c145bd844ad2b588434acacd, type: 3}
+      propertyPath: targetPauseMenuName
+      value: PauseMenu
+      objectReference: {fileID: 0}
     - target: {fileID: 4877215146579372781, guid: 510ac073c145bd844ad2b588434acacd, type: 3}
       propertyPath: m_Name
       value: PlatformerPlayer2D

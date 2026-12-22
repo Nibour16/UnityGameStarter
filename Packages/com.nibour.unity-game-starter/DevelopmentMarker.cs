@@ -11,9 +11,10 @@ namespace UnityGameStarter
         {
             projectPath = Directory.GetParent(Application.dataPath).FullName;
 
-            if (File.Exists(Path.Combine(projectPath, _developmentMarker))) return false;
+            if (!File.Exists(Path.Combine(projectPath, _developmentMarker))) return false;
 
             var info = UnityEditor.PackageManager.PackageInfo.FindForAssembly(classType.Assembly);
+
             return info != null && info.name == packageName;
         }
     }

@@ -199,6 +199,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 720684324810919035, guid: 537a0ec81ecd79c499c8710b107afc9f, type: 3}
+      propertyPath: targetPauseMenuName
+      value: PauseMenu
+      objectReference: {fileID: 0}
     - target: {fileID: 4373007160778346180, guid: 537a0ec81ecd79c499c8710b107afc9f, type: 3}
       propertyPath: gridManager
       value: 
