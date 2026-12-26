@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityGameStarter.FiniteStateMachine;
 using UnityGameStarter.FiniteStateMachine.EventState;
 
@@ -16,9 +15,9 @@ namespace UnityGameStarter.Gameplay
     public class EnterGameExitEvent : EnterStateEvent<ExitGameState>
     {
         public ExitGameReason Reason { get; }
-        public Scene TargetScene { get; }
+        public string TargetScene { get; }
 
-        public EnterGameExitEvent(ExitGameReason reason, Scene targetScene = default)
+        public EnterGameExitEvent(ExitGameReason reason, string targetScene = default)
         {
             Reason = reason;
             TargetScene = targetScene;
@@ -35,7 +34,7 @@ namespace UnityGameStarter.Gameplay
         public bool AlwaysUseDefaultExit => alwaysUseDefaultExit;
 
         internal ExitGameReason reason = ExitGameReason.Exit;
-        internal Scene nextTargetScene = default;
+        internal string nextTargetScene = default;
         #endregion
 
         protected override Type[] InitialStates => new[]

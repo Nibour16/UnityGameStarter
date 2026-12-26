@@ -56,15 +56,14 @@ namespace UnityGameStarter.Gameplay
             _stateMachine.SetState<GameplayState>();
         }
 
-        public void NextLevel(Scene newLevel)
+        public void NextLevel(string levelName)
         {
             _stateMachine.reason = ExitGameReason.OpenNewLevel;
-            _stateMachine.nextTargetScene = newLevel;
+            _stateMachine.nextTargetScene = levelName;
             _stateMachine.SetState<ExitGameState>();
         }
 
-        public void NextLevel(string levelName)
-            => NextLevel(SceneFacade.Instance.GetSceneByName(levelName));
+        public void NextLevel(Scene newLevel) => NextLevel(newLevel.name);
 
         public void RestartGame() 
         {

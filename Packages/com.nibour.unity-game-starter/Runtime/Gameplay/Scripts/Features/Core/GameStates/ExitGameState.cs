@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityGameStarter.ApplicationStatics;
 using UnityGameStarter.Events;
 using UnityGameStarter.FiniteStateMachine;
@@ -36,7 +35,7 @@ namespace UnityGameStarter.Gameplay
         /// </summary>
         /// <param name="reason"></param>
         /// <param name="targetScene"></param>
-        private void DefaultExitScene(ExitGameReason reason, Scene targetScene) 
+        private void DefaultExitScene(ExitGameReason reason, string targetScene) 
         {
             switch (reason)
             {

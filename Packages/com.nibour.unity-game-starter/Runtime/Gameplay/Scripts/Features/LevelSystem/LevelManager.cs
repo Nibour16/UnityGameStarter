@@ -88,7 +88,7 @@ namespace UnityGameStarter.Gameplay.LevelManagement
                 case ExitGameReason.OpenNewLevel:
                     var targetScene = e.TargetScene;
 
-                    if (targetScene.IsValid())
+                    if (sceneFacade.IsSceneNameValid(targetScene))
                         sceneFacade.Load(targetScene);
                     else
                         Debug.LogError(
