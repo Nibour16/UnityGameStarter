@@ -14,6 +14,7 @@ namespace UnityGameStarter.Gameplay.Item
         [Header("Advanced")]
         [SerializeField] private Color iconColor = Color.white;
         [SerializeField] private Material iconMaterial;
+        [SerializeField] private ScriptableObject advancedData;
 
         internal GameObject item;
 
@@ -45,5 +46,12 @@ namespace UnityGameStarter.Gameplay.Item
         public Material IconMaterial => iconMaterial;
 
         public GameObject Item => item;
+
+        public T GetAdvancedData<T>() where T : ScriptableObject 
+        {
+            if (advancedData is not T data) return null;
+
+            return data;
+        }
     }
 }

@@ -15,8 +15,8 @@ public class Player2D_GridBased : BasePlayerMovement, IGridSnappable
 
     private InputManager _inputManager;
 
-    private GridBasedMovement _movement;
-    public GridBasedMovement Movement => _movement;
+    private GridBasedMovement2D _movement;
+    public GridBasedMovement2D Movement => _movement;
 
     protected override Transform ControlSource => transform;
     protected override bool UseControlRotation => false;
@@ -50,7 +50,7 @@ public class Player2D_GridBased : BasePlayerMovement, IGridSnappable
             return;
         }
 
-        _movement = new GridBasedMovement(gameObject, gridManager, blockableLayers);
+        _movement = new GridBasedMovement2D(gameObject, gridManager, blockableLayers);
     }
 
     protected override void OnMoveVelocityHandled(MovementResult result)

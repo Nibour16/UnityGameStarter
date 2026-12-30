@@ -7,7 +7,7 @@ namespace UnityGameStarter.Gameplay.GridSystem
 
     public enum CenterOriginMode { Intersection, CellCenter }
 
-    public enum GridState { Passable, Occupied, Blocked, Invalid }
+    public enum GridState { Passable, Blocked, Invalid }
 
     public readonly struct GridOriginData
     {
@@ -28,7 +28,8 @@ namespace UnityGameStarter.Gameplay.GridSystem
         public readonly Vector3Int coordinate;
         public readonly Quaternion faceRotator;
 
-        private readonly HashSet<GameObject> _entities;
+        private readonly HashSet<GameObject> _passableEntities;
+        private readonly HashSet<GameObject> _blockEntities;
 
         private readonly GridState _originalState;
         private GridState _state;
@@ -36,33 +37,45 @@ namespace UnityGameStarter.Gameplay.GridSystem
         {
             get 
             {
-                if (Entities.Count <= 0 && _state == GridState.Occupied)
+                if (BlockEntities.Count <= 0 && _state == GridState.Blocked)
                     _state = _originalState;
+                else if (BlockEntities.Count > 0 && _state == GridState.Passable)
+                    _state = GridState.Blocked;
 
                 return _state;
             }
-            set => _state = value;
         }
 
-        public readonly HashSet<GameObject> Entities 
+        public readonly HashSet<GameObject> PassableEntities 
         {
             get 
             {
-                _entities.RemoveWhere(entity => entity == null);
-                return _entities;
+                _passableEntities.RemoveWhere(entity => entity == null);
+                return _passableEntities;
+            }
+        }
+
+        public readonly HashSet<GameObject> BlockEntities
+        {
+            get
+            {
+                _blockEntities.RemoveWhere(entity => entity == null);
+                return _blockEntities;
             }
         }
 
         public GridElement(
             Vector3Int coordinate, Quaternion faceRotator, 
-            GridState state = GridState.Passable, GameObject[] entities = null) 
+            GridState state = GridState.Passable, 
+            GameObject[] passableEntities = null, GameObject[] blockEntities = null)
         {
             this.coordinate = coordinate;
             this.faceRotator = faceRotator;
             _state = state;
             _originalState = _state;
 
-            _entities = new HashSet<GameObject>(entities ?? System.Array.Empty<GameObject>());
+            _passableEntities = new HashSet<GameObject>(passableEntities ?? System.Array.Empty<GameObject>());
+            _blockEntities = new HashSet<GameObject>(blockEntities ?? System.Array.Empty<GameObject>());
         }
     }
 

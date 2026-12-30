@@ -7,7 +7,6 @@ namespace UnityGameStarter.Gameplay.GridSystem
     {
         [Header("State Colors")]
         [SerializeField] private Color passableColor = Color.green;
-        [SerializeField] private Color occupiedColor = Color.blue;
         [SerializeField] private Color blockedColor = Color.red;
         [SerializeField] private Color invalidColor = Color.gray;
 
@@ -141,10 +140,6 @@ namespace UnityGameStarter.Gameplay.GridSystem
             {
                 case GridState.Passable:
                     color = passableColor;
-                    return true;
-
-                case GridState.Occupied:
-                    color = occupiedColor;
                     return true;
 
                 case GridState.Blocked:

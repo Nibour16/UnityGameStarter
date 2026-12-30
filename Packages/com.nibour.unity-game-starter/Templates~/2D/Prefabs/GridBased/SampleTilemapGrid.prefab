@@ -2019,7 +2019,7 @@ MonoBehaviour:
     initialState: 0
     targetTilemap: {fileID: 665010542083161672}
   - layerName: Wall
-    initialState: 2
+    initialState: 1
     targetTilemap: {fileID: 6933977901201228075}
   cellSize: 1
   originType: 0

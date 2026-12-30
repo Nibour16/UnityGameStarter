@@ -89,7 +89,6 @@ namespace UnityGameStarter.EditorUtilities.Installation
 
         private static void OnSourceChanged(object sender, FileSystemEventArgs args)
         {
-            Debug.Log($"[PackageSynchronizer] Changed: {args.FullPath}");
             Interlocked.Exchange(ref _syncPending, 1);
         }
 
@@ -99,8 +98,6 @@ namespace UnityGameStarter.EditorUtilities.Installation
         private static void OnEditorUpdate()
         {
             if (Interlocked.Exchange(ref _syncPending, 0) == 0) return;
-
-            Debug.Log("[PackageSynchronizer] Sync scheduled.");
 
             EditorApplication.delayCall += Sync;
         }

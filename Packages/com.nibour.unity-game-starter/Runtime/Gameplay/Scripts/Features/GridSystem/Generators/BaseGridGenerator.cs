@@ -87,22 +87,24 @@ namespace UnityGameStarter.Gameplay.GridSystem
 
         public bool TryGetGridByLayerName(string name, out Grid grid) 
         {
-            grid = null;
-
-            if (!TryGetLayerByName(name, out var layer)) return false;
-
-            grid = grids[layer];
-            return true;
+            bool success = TryGetLayerByName(name, out var layer);
+            return TryGetGridByLayer(success, layer, out grid);
         }
 
         public bool TryGetGridByLayerID(int id, out Grid grid) 
         {
-            grid = null;
+            bool success = TryGetLayerByID(id, out var layer);
+            return TryGetGridByLayer(success, layer, out grid);
+        }
 
-            if (!TryGetLayerByID(id, out var layer)) return false;
+        private bool TryGetGridByLayer(bool success, Layer layer, out Grid grid)
+        {
+            grid = null;
+            
+            if (!success) return false;
 
             grid = grids[layer];
-            return true;
+            return grid != null;
         }
 
         protected TLayer GetLayerConfig(Layer layer) 
@@ -165,6 +167,12 @@ namespace UnityGameStarter.Gameplay.GridSystem
 
                 if (!_layersByName.TryGetValue(config.layerName, out Layer layer)) continue;
 
+                if (config.initialState == GridState.Invalid) 
+                {
+                    Debug.LogWarning($"Initial state of the layer {config.layerName} is {GridState.Invalid}, " +
+                        $"which is not recommended to setup like this");
+                }
+                
                 Grid grid = new(bounds, MainGridCenter, cellSize, Sampler(layer), SampleDirection,
                     CellFaceDirection, config.initialState, IncludeIncompleteCell, 
                     originType, centerOriginMode);

@@ -5,10 +5,19 @@ using UnityGameStarter.Gameplay.GridSystem;
 
 namespace UnityGameStarter.Gameplay.CharacterMovement 
 {
+    [System.Obsolete("GridBasedMovement is obselete, use GridBasedMovement2D instead")]
+    public class GridBasedMovement : GridBasedMovement2D
+    {
+        public GridBasedMovement(GameObject owner, SnappableGridManager manager, 
+            string[] blockLayers, Direction2D initialFaceDirection = Direction2D.Down)
+            : base(owner, manager, blockLayers, initialFaceDirection)
+        { }
+    }
+
     /// <summary>
     /// A module for movement handling in an actual grid, communicated with <see cref="SnappableGridManager"/>
     /// </summary>
-    public class GridBasedMovement
+    public class GridBasedMovement2D
     {
         private readonly GameObject _owner;
 
@@ -109,7 +118,7 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
         }
         #endregion
 
-        public GridBasedMovement(GameObject owner, SnappableGridManager manager, 
+        public GridBasedMovement2D(GameObject owner, SnappableGridManager manager, 
             string[] blockLayers, Direction2D initialFaceDirection = Direction2D.Down) 
         {
             _owner = owner;
@@ -204,6 +213,12 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
                 foreach (var component in entity.GetComponents<IGridCollideEvent>())
                     component.OnHit(_owner);
             }
+
+            foreach (var component in _owner.GetComponents<IGridCollideEvent>()) 
+            {
+                foreach (var entity in entities)
+                    component.OnHit(entity);
+            }
         }
 
         public void SnapOwner()
@@ -232,10 +247,9 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
             if (grid == null) return;
 
             if (deadEntity)
-                grid.GridData[_currentGridID.x, _currentGridID.y, _currentGridID.z].Entities.Add(deadEntity);
+                grid.GridData[_currentGridID.x, _currentGridID.y, _currentGridID.z].PassableEntities.Add(deadEntity);
 
-            grid.GridData[_currentGridID.x, _currentGridID.y, _currentGridID.z].Entities.Remove(_owner);
-            grid.GridData[_currentGridID.x, _currentGridID.y, _currentGridID.z].State = GridState.Passable;
+            grid.GridData[_currentGridID.x, _currentGridID.y, _currentGridID.z].BlockEntities.Remove(_owner);
         }
 
         public bool IsValidGrid() 
@@ -255,7 +269,7 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
             Vector3Int targetCoord = currentGrid.WorldToLocalCell(movePosition);
 
             var currentLayerState = currentGrid.GridData[targetCoord.x, targetCoord.y, targetCoord.z].State;
-            targetEntities = currentGrid.GridData[targetCoord.x, targetCoord.y, targetCoord.z].Entities;
+            targetEntities = currentGrid.GridData[targetCoord.x, targetCoord.y, targetCoord.z].BlockEntities;
 
             if (currentLayerState == GridState.Passable)
             {
@@ -263,10 +277,10 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
                 {
                     GridState blockLayerState = grid.GridData[targetCoord.x, targetCoord.y, targetCoord.z].State;
 
-                    foreach (var entity in grid.GridData[targetCoord.x, targetCoord.y, targetCoord.z].Entities)
+                    foreach (var entity in grid.GridData[targetCoord.x, targetCoord.y, targetCoord.z].BlockEntities)
                         targetEntities.Add(entity);
 
-                    if (blockLayerState == GridState.Blocked || blockLayerState == GridState.Occupied)
+                    if (blockLayerState == GridState.Blocked)
                         return false;
                 }
 

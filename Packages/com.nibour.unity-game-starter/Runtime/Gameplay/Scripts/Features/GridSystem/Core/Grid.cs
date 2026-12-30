@@ -149,8 +149,7 @@ namespace UnityGameStarter.Gameplay.GridSystem
         #endregion
 
         #region Record Entity To Grid
-        public bool TrySetEntity(
-            GameObject entity, out Vector3Int gridID, out Vector3Int relativeCoord, 
+        internal bool TrySetEntity(GameObject entity, out Vector3Int gridID, out Vector3Int relativeCoord, 
             bool setToOccupy = true, HalfToIntMode mode = HalfToIntMode.Up) 
         {
             if (entity == null) 
@@ -166,18 +165,19 @@ namespace UnityGameStarter.Gameplay.GridSystem
             relativeCoord = gridID - origin;
 
             if (gridID.x < 0 || gridID.y < 0 || gridID.z < 0 ||
-                gridID.x >= _grid.GetLength(0) || gridID.y >= _grid.GetLength(1) ||
-                gridID.z >= _grid.GetLength(2))
+                gridID.x >= _grid.GetLength(0) || gridID.y >= _grid.GetLength(1) || gridID.z >= _grid.GetLength(2)) 
+            {
                 return false;
-
+            }
+            
             GridElement element = _grid[gridID.x, gridID.y, gridID.z];
 
             if (element.State == GridState.Invalid) return false;
 
-            element.Entities.Add(entity);
-
-            if (setToOccupy && element.State == GridState.Passable)
-                element.State = GridState.Occupied;
+            if (setToOccupy)
+                element.BlockEntities.Add(entity);
+            else
+                element.PassableEntities.Add(entity);
 
             _grid[gridID.x, gridID.y, gridID.z] = element;
 

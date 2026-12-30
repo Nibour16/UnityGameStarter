@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace UnityGameStarter.Gameplay.GridSystem 
@@ -35,11 +34,12 @@ namespace UnityGameStarter.Gameplay.GridSystem
             if (!Source.IsGridGenerated) return;
             
             var entities = FindObjectsByType<GameObject>();
-            string targetLayer = defaultLayer;
-            bool setToBlock = defaultSetToBlockWhenSnapping;
-
+            
             foreach(var entity in entities) 
             {
+                string targetLayer = defaultLayer;
+                bool setToBlock = defaultSetToBlockWhenSnapping;
+
                 if (!entity.TryGetComponent<IGridEntity>(out _))
                     continue;
                 
@@ -62,7 +62,7 @@ namespace UnityGameStarter.Gameplay.GridSystem
 
             if (Source == null || !Source.IsGridGenerated) return false;
 
-            if (entity == null || !Source.TryGetGridByLayerName(layerName, out Grid grid) || grid == null)
+            if (entity == null || !Source.TryGetGridByLayerName(layerName, out Grid grid))
                 return false;
 
             Vector3 entityPos = entity.transform.position;
