@@ -33,6 +33,7 @@ namespace UnityGameStarter.Gameplay.GridSystem
 
         private readonly GridState _originalState;
         private GridState _state;
+
         public GridState State 
         {
             get 
@@ -64,9 +65,7 @@ namespace UnityGameStarter.Gameplay.GridSystem
             }
         }
 
-        public GridElement(
-            Vector3Int coordinate, Quaternion faceRotator, 
-            GridState state = GridState.Passable, 
+        public GridElement(Vector3Int coordinate, Quaternion faceRotator, GridState state = GridState.Passable, 
             GameObject[] passableEntities = null, GameObject[] blockEntities = null)
         {
             this.coordinate = coordinate;
@@ -74,8 +73,8 @@ namespace UnityGameStarter.Gameplay.GridSystem
             _state = state;
             _originalState = _state;
 
-            _passableEntities = new HashSet<GameObject>(passableEntities ?? System.Array.Empty<GameObject>());
-            _blockEntities = new HashSet<GameObject>(blockEntities ?? System.Array.Empty<GameObject>());
+            _passableEntities = new HashSet<GameObject>(passableEntities?? System.Array.Empty<GameObject>());
+            _blockEntities = new HashSet<GameObject>(blockEntities?? System.Array.Empty<GameObject>());
         }
     }
 

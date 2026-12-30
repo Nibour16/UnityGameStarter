@@ -39,6 +39,30 @@ namespace UnityGameStarter.CommonData
             Direction.BackUpLeft,  Direction.BackUpRight,  Direction.BackDownLeft,  Direction.BackDownRight
         };
 
+        #region Enum Conversion
+        public static Direction EnumTo3D(this Direction2D direction) => direction switch
+        {
+            Direction2D.Up => Direction.Up,
+            Direction2D.Down => Direction.Down,
+            Direction2D.Left => Direction.Left,
+            Direction2D.Right => Direction.Right,
+
+            Direction2D.UpLeft => Direction.UpLeft,
+            Direction2D.UpRight => Direction.UpRight,
+            Direction2D.DownLeft => Direction.DownLeft,
+            Direction2D.DownRight => Direction.DownRight,
+
+            _ => throw new ArgumentOutOfRangeException(nameof(direction))
+        };
+
+        public static Direction2D EnumTo2D(this Direction direction)
+        {
+            Vector3 vector = direction.EnumToVector3D();
+            Vector2 projected = new(vector.x, vector.y);
+            return projected.VectorToEnum2D();
+        }
+        #endregion
+
         #region Vector To Enum
         public static Direction2D VectorToEnum2D(this Vector2 direction)
         {
@@ -134,7 +158,6 @@ namespace UnityGameStarter.CommonData
         {
             Vector3 result = direction switch
             {
-                // Axis directions
                 Direction.Front => Vector3.forward,
                 Direction.Back => Vector3.back,
                 Direction.Left => Vector3.left,
@@ -142,31 +165,26 @@ namespace UnityGameStarter.CommonData
                 Direction.Up => Vector3.up,
                 Direction.Down => Vector3.down,
 
-                // Face diagonals: Front
                 Direction.FrontLeft => new Vector3(-1, 0, 1),
                 Direction.FrontRight => new Vector3(1, 0, 1),
                 Direction.FrontUp => new Vector3(0, 1, 1),
                 Direction.FrontDown => new Vector3(0, -1, 1),
 
-                // Face diagonals: Back
                 Direction.BackLeft => new Vector3(-1, 0, -1),
                 Direction.BackRight => new Vector3(1, 0, -1),
                 Direction.BackUp => new Vector3(0, 1, -1),
                 Direction.BackDown => new Vector3(0, -1, -1),
 
-                // Face diagonals: Vertical and horizontal
                 Direction.UpLeft => new Vector3(-1, 1, 0),
                 Direction.UpRight => new Vector3(1, 1, 0),
                 Direction.DownLeft => new Vector3(-1, -1, 0),
                 Direction.DownRight => new Vector3(1, -1, 0),
 
-                // Body diagonals: Front
                 Direction.FrontUpLeft => new Vector3(-1, 1, 1),
                 Direction.FrontUpRight => new Vector3(1, 1, 1),
                 Direction.FrontDownLeft => new Vector3(-1, -1, 1),
                 Direction.FrontDownRight => new Vector3(1, -1, 1),
 
-                // Body diagonals: Back
                 Direction.BackUpLeft => new Vector3(-1, 1, -1),
                 Direction.BackUpRight => new Vector3(1, 1, -1),
                 Direction.BackDownLeft => new Vector3(-1, -1, -1),

@@ -13,4 +13,9 @@ namespace UnityGameStarter.Gameplay.GridSystem
     {
         void OnHit(GameObject other);
     }
+
+    public interface IGridTriggerEvent : IGridEntity
+    {
+        void OnTriggered(GameObject other);
+    }
 }
