@@ -78,6 +78,7 @@ namespace UnityGameStarter.Gameplay.GridSystem
             foreach (var snappable in entity.GetComponents<IGridSnappable>())
                 snappable.OnSnapped(layerName, gridID, coord);
 
+            HandleTriggers(gridID, entity, grid);
             return true;
         }
 
@@ -95,6 +96,23 @@ namespace UnityGameStarter.Gameplay.GridSystem
             }
 
             return false;
+        }
+
+        private void HandleTriggers(Vector3Int gridID, GameObject other, Grid grid) 
+        {
+            var entities = grid.GridData[gridID.x, gridID.y, gridID.z].PassableEntities;
+
+            foreach (var entity in entities)
+            {
+                foreach (var component in entity.GetComponents<IGridTriggerEvent>())
+                    component.OnTriggered(other);
+            }
+
+            foreach (var component in other.GetComponents<IGridTriggerEvent>())
+            {
+                foreach (var entity in entities)
+                    component.OnTriggered(entity);
+            }
         }
     }
 }

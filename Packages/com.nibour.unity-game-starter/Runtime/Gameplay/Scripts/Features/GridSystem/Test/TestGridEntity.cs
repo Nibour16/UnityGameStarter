@@ -2,12 +2,18 @@ using UnityEngine;
 
 namespace UnityGameStarter.Gameplay.GridSystem.TestOnly
 {
-    public sealed class TestGridEntity : MonoBehaviour, IGridCollideEvent, IGridSnappable
+    public sealed class TestGridEntity : MonoBehaviour, IGridCollideEvent, IGridTriggerEvent, IGridSnappable
     {
         public void OnHit(GameObject other)
         {
             if (other.CompareTag("Player"))
-                Debug.Log("Hey, it's you, player!");
+                Debug.Log("Hey, you hit me, player!");
+        }
+
+        public void OnTriggered(GameObject other)
+        {
+            if (other.CompareTag("Player"))
+                Debug.Log("Hey, you triggered me, player!");
         }
 
         public void OnSnapped(string snappedLayer, Vector3Int gridID, Vector3Int coord)
