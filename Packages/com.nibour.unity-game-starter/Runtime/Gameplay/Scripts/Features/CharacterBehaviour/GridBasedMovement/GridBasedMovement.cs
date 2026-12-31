@@ -1,18 +1,18 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using UnityEngine.Windows;
 using UnityGameStarter.CommonData;
 using UnityGameStarter.Gameplay.GridSystem;
-using UnityGameStarter.InputSystem;
 
 namespace UnityGameStarter.Gameplay.CharacterMovement
 {
     /// <summary>
     /// A module for movement handling in an actual grid, communicated with <see cref="SnappableGridManager"/>
     /// </summary>
-    public class GridBasedMovement
+    public sealed class GridBasedMovement
     {
-        protected readonly GameObject _owner;
+        private readonly GameObject _owner;
 
         #region Grid
         private SnappableGridManager _gridManager;
@@ -30,6 +30,7 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
         private bool _isMoving = false;
         private Vector3 _movingTarget = Vector3.zero;
         private bool _initiallySnapped = false;
+        private Func<TaskResult> _pendingTeleport;
         #endregion
 
         #region Transform
@@ -119,7 +120,7 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
             }
         }
 
-        public virtual GridSystem.Grid[] BlockGrids
+        public GridSystem.Grid[] BlockGrids
         {
             get
             {
@@ -154,7 +155,7 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
         public void SetToGrid(SnappableGridManager manager, string[] blockLayers)
         {
             _gridManager = manager;
-            _blockLayers = blockLayers?? System.Array.Empty<string>();
+            _blockLayers = blockLayers?? Array.Empty<string>();
         }
 
         public bool IsValidGrid()
@@ -216,20 +217,23 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
         public void Move(Vector3 input, float speed, float deltaTime,
             bool isPaused = false, bool releaseCurrentCellOnMovingStart = false)
         {
-            Move(input, speed, deltaTime, false, false, isPaused, releaseCurrentCellOnMovingStart);
+            Move(input, speed, deltaTime, out _, false, false, isPaused, releaseCurrentCellOnMovingStart);
         }
 
-        public void Move(Vector3 input, float speed, float deltaTime, 
+        public TaskResult Move(Vector3 input, float speed, float deltaTime, out TaskResult pendedTeleportationResult,
             bool keepDirectionIfCantMoveToTarget = false, bool allowDiagonal = false, 
             bool isPaused = false, bool releaseCurrentCellOnMovingStart = false, GameObject deadEntity = null)
         {
-            if (!IsValidGrid() || !_initiallySnapped) return;
+            pendedTeleportationResult = TaskResult.Inactive;
+
+            if (!IsValidGrid() || !_initiallySnapped) return TaskResult.Fail;
 
             if (!_isMoving)
             {
+                // Define Move Direction
                 var direction = GetDirectionByInput(input, allowDiagonal);
                 
-                if (direction == Vector3.zero) return;
+                if (direction == Vector3.zero) return TaskResult.Fail;
 
                 if (!keepDirectionIfCantMoveToTarget)
                     DiagonalFaceDirectionVector3D = direction;
@@ -240,7 +244,7 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
                 {
                     _isMoving = false;
                     HitEntities(entities);
-                    return;
+                    return TaskResult.Fail;
                 }
 
                 if (releaseCurrentCellOnMovingStart)
@@ -249,8 +253,9 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
                 _isMoving = true;
             }
 
-            if (isPaused) return;
+            if (isPaused) return TaskResult.InProgress;
 
+            // Movement Progress
             Vector3 previousPosition = _owner.transform.position;
 
             _owner.transform.position = Vector3.MoveTowards(
@@ -258,6 +263,7 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
 
             Velocity = (_owner.transform.position - previousPosition) / deltaTime;
 
+            // If movement is finished
             if (Vector3.Distance(_owner.transform.position, _movingTarget) < 0.01f)
             {
                 if (!releaseCurrentCellOnMovingStart)
@@ -265,7 +271,13 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
 
                 SnapOwner();
                 _isMoving = false;
+
+                // Finish pended teleportation task
+                pendedTeleportationResult = ExecutePendingTeleport();
+                return TaskResult.Success;
             }
+
+            return TaskResult.InProgress;
         }
         
         private void HitEntities(HashSet<GameObject> entities)
@@ -283,6 +295,9 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
             }
         }
 
+        /// <summary>
+        /// Whether if the target cell contains any block, true if can be passed through
+        /// </summary>
         private bool CanMoveToTarget(Vector2 movePosition, out HashSet<GameObject> targetEntities)
         {
             var currentGrid = CurrentGrid;
@@ -313,29 +328,52 @@ namespace UnityGameStarter.Gameplay.CharacterMovement
 
             return false;
         }
+        #endregion
 
-        public bool Teleport(Vector3 targetPosition, bool checkCanMove = false)
+        #region Teleportation
+        public TaskResult Teleport(Vector3 targetPosition, bool checkCanMove = false)
         {
-            if (checkCanMove && !CanMoveToTarget(targetPosition, out var entities))
+            if (_isMoving) 
             {
-                HitEntities(entities);
-                return false;
+                _pendingTeleport += () => PendingTeleport(targetPosition, checkCanMove);
+                return TaskResult.InProgress;
             }
+
+            return PendingTeleport(targetPosition, checkCanMove);
+        }
+
+        public TaskResult Teleport(Vector3Int targetCoord, bool checkCanMove = false)
+        {
+            var targetPosition = CurrentGrid.GetCellWorldPosition(targetCoord, out _);
+            return Teleport(targetPosition, checkCanMove);
+        }
+
+        private TaskResult PendingTeleport(Vector3 targetPosition, bool checkCanMove = false) 
+        {
+            if (checkCanMove && !CanMoveToTarget(targetPosition, out _)) return TaskResult.Fail;
 
             ReleaseCurrentCell();
 
             _owner.transform.position = targetPosition;
 
             SnapOwner();
-            return true;
+            return TaskResult.Success;
         }
 
-        public bool Teleport(Vector3Int targetCoord, bool checkCanMove = false)
+        private TaskResult ExecutePendingTeleport()
         {
-            var targetPosition = CurrentGrid.GetCellWorldPosition(targetCoord, out _);
-            return Teleport(targetPosition, checkCanMove);
-        }
+            var pendingTeleport = _pendingTeleport;
+            _pendingTeleport = null;
 
+            if (pendingTeleport == null) return TaskResult.Inactive;
+
+            TaskResult result = TaskResult.Inactive;
+
+            foreach (Func<TaskResult> action in pendingTeleport.GetInvocationList().Cast<Func<TaskResult>>())
+                result = action.Invoke();
+
+            return result;
+        }
         #endregion
 
         #region Snapping

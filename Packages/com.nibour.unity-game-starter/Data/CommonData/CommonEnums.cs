@@ -14,4 +14,12 @@ namespace UnityGameStarter.CommonData
         Destroy,
         Invalid
     }
+
+    public enum TaskResult 
+    {
+        Inactive,
+        Success,
+        Fail,
+        InProgress
+    }
 }
