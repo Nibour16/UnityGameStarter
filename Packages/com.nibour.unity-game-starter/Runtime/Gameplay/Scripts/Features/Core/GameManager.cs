@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityGameStarter.CommonData;
 using UnityGameStarter.Events;
-using UnityGameStarter.SceneManagement;
+using UnityGameStarter.FiniteStateMachine;
+using UnityGameStarter.RuntimeCore;
 using UnityGameStarter.SingletonPattern;
 
 namespace UnityGameStarter.Gameplay
@@ -19,9 +20,13 @@ namespace UnityGameStarter.Gameplay
         public GameplayData Data => data;
         public bool IsPaused => _stateMachine.CurrentState.GetType() == typeof(PauseState);
 
+        public BaseState CurrentState => _stateMachine.CurrentState;
+
         protected override void Awake()
         {
             base.Awake();
+
+            RuntimeManager.Instance.Refresh();
 
             _stateMachine = GetComponent<GameStateMachine>();
             _stateMachine.SetState<InitialGameState>();
@@ -36,11 +41,6 @@ namespace UnityGameStarter.Gameplay
             base.OnApplicationQuit();
         }
 
-        /*public void SaveGame() 
-        {
-            // TODO: Save the game by using Save Manager
-        }*/
-        
         public void LoadGame() 
         {
             _stateMachine.SetState<LoadingState>();

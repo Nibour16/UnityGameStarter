@@ -13,7 +13,7 @@ namespace UnityGameStarter.Service
 
         private void OnDestroy() => Unregister();
 
-        internal void Register()
+        public void Register()
         {
             if (_listeners == null || _listeners.Length <= 0)
                 _listeners = GetComponents<T>();

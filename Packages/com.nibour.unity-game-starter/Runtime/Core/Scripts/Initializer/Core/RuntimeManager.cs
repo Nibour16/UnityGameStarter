@@ -17,9 +17,26 @@ namespace UnityGameStarter.RuntimeCore
     [RuntimeSingleton(1000)]
     public sealed class RuntimeManager : Singleton<RuntimeManager>
     {
-        protected override void Awake()
+        private void Update() 
         {
-            base.Awake();
+            Refresh();
+        }
+
+        public void Refresh() 
+        {
+            DestroyableRuntimeManager.Instance.InitializeSceneObjects();
+        }
+    }
+
+    internal sealed class DestroyableRuntimeManager : Singleton<DestroyableRuntimeManager> 
+    {
+        private bool _isInitialized = false;
+        
+        internal void InitializeSceneObjects()
+        {
+            if (_isInitialized) return;
+
+            _isInitialized = true;
 
             foreach (var register in FindObjectsByType<EventListenerRegister>(FindObjectsInactive.Include))
                 register.Register();

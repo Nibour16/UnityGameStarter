@@ -1,22 +1,33 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityGameStarter.Gameplay;
 using UnityGameStarter.Gameplay.CharacterMovement;
 using UnityGameStarter.Gameplay.GridSystem;
 using UnityGameStarter.Gameplay.PlayerSystem;
+using UnityGameStarter.SceneManagement;
 
 [RequireComponent(typeof(InputManager))]
 public class Player2D_GridBased : BasePlayerMovement, IGridSnappable
 {
     [Header("Grid")]
-    [SerializeField] private SnappableGridManager gridManager;
     [SerializeField] private string[] blockableLayers = { "Wall" };
     [SerializeField] private bool releaseCurrentCellOnMovingStart = false;
 
-    [HideInInspector] public GameObject deadEntity = null;
-
     private InputManager _inputManager;
-
+    private SnappableGridManager _gridManager;
     private GridBasedMovement _movement;
     public GridBasedMovement Movement => _movement;
+
+    private SnappableGridManager GridManager
+    {
+        get
+        {
+            if (!_gridManager)
+                _gridManager = FindAnyObjectByType<SnappableGridManager>();
+
+            return _gridManager;
+        }
+    }
 
     protected override Transform ControlSource => transform;
     protected override bool UseControlRotation => false;
@@ -26,10 +37,10 @@ public class Player2D_GridBased : BasePlayerMovement, IGridSnappable
 
     public override Vector2 MoveDirection2D => _movement.FaceDirectionVector;
 
-    private void OnEnable() 
+    private void OnEnable()
     {
         if (_movement == null || !_movement.IsValidGrid()) return;
-        
+
         _movement.SnapOwner();
     }
 
@@ -43,14 +54,27 @@ public class Player2D_GridBased : BasePlayerMovement, IGridSnappable
     protected override void OnInitialized()
     {
         _inputManager = GetComponent<InputManager>();
+        SceneFacade.Instance.BindSceneLoaded(InitializeGridMovement);
+    }
 
-        if (!gridManager) 
+    private void InitializeGridMovement(Scene scene, LoadSceneMode mode) 
+    {
+        if (scene != SceneFacade.Instance.ActiveScene) return;
+
+        var gridManager = GridManager;
+
+        if (!gridManager)
         {
             Debug.LogError("GridManager is not setup");
             return;
         }
 
-        _movement = new GridBasedMovement(gameObject, gridManager, blockableLayers);
+        if (_movement == null)
+        {
+            _movement = new GridBasedMovement(gameObject, gridManager, blockableLayers);
+        }
+        else
+            _movement.SetToGrid(gridManager, blockableLayers);
     }
 
     protected override void OnMoveVelocityHandled(MovementResult result)
@@ -62,7 +86,7 @@ public class Player2D_GridBased : BasePlayerMovement, IGridSnappable
 
     public void OnSnapped(string snappedLayer, Vector3Int gridID, Vector3Int coord)
     {
-        if(_movement == null || !_movement.IsValidGrid()) return;
+        if (_movement == null || !_movement.IsValidGrid()) return;
 
         _movement.OnSnapped(snappedLayer, gridID, coord);
     }

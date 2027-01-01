@@ -181,6 +181,12 @@ namespace UnityGameStarter.SceneManagement
                 return false;
             }
 
+            if (!Application.CanStreamedLevelBeLoaded(sceneName))
+            {
+                Debug.LogError($"Scene {sceneName} can not be founded.", this);
+                return false;
+            }
+
             return true;
         }
 
